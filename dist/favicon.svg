@@ -1,23 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
-  <rect width="100" height="100" rx="22" fill="#FFFFFF"/>
-  <rect width="100" height="100" rx="22" stroke="#E6E8EC" stroke-width="2"/>
-  <!-- Stylized B Emblem matching BrandSpective Logo -->
-  <g transform="translate(10, 10) scale(0.8)">
-    <!-- Diagonal growth tracks on bottom-left -->
-    <path d="M12 78L26 58H36L22 78H12Z" fill="#1B588D"/>
-    <path d="M22 64L32 50H42L32 64H22Z" fill="#58585A"/>
-    <!-- Main B upper spine and top loop -->
-    <path d="M28 20H58C68 20 74 26 74 35C74 42 69 47 62 49L56 50H28V20Z" fill="#1B588D"/>
-    <!-- Bottom loop of B in charcoal -->
-    <path d="M28 50H60C70 50 78 57 78 66C78 76 69 82 58 82H28V50Z" fill="#58585A"/>
-    <!-- Aperture / shutter circle in center -->
-    <circle cx="50" cy="50" r="16" fill="#FFFFFF"/>
-    <path d="M42 40L58 40L52 46H44L42 40Z" fill="#1B588D"/>
-    <path d="M58 40L58 56L52 50V44L58 40Z" fill="#58585A"/>
-    <path d="M58 56L42 56L48 50H56L58 56Z" fill="#1B588D"/>
-    <path d="M42 56L42 40L48 46V52L42 56Z" fill="#58585A"/>
-    <circle cx="50" cy="50" r="4.5" fill="#FFFFFF"/>
-    <!-- Upward arrow through upper loop -->
-    <path d="M54 44L78 20M78 20H66M78 20V32" stroke="#58585A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="goldGrad" x1="12" y1="12" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF0DF"/>
+      <stop offset="35%" stop-color="#E7CA9E"/>
+      <stop offset="70%" stop-color="#D9B482"/>
+      <stop offset="100%" stop-color="#9E7645"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7CA9E" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#8F6A3D" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#070709"/>
+  <rect x="1.5" y="1.5" width="97" height="97" rx="20.5" stroke="url(#borderGrad)" stroke-width="2.5"/>
+  <!-- Stylized B + Ascending Growth Bars + Upward Arrow matching Brandspective Logo -->
+  <g transform="translate(8, 10) scale(0.84)">
+    <!-- Upper B spine & top loop -->
+    <path d="M22 16H56C69 16 77 23 77 33C77 41 71 46 62 49L46 53L22 60V16ZM35 28V44L54 39C60 37 64 34 64 31C64 28 60 26 54 26H35Z" fill="url(#goldGrad)"/>
+    <!-- Lower B loop -->
+    <path d="M56 48C69 49 79 56 79 68C79 79 69 86 55 86H47V73H54C61 73 66 70 66 65C66 60 61 57 54 57L49 56L56 48Z" fill="url(#goldGrad)"/>
+    <!-- Three ascending bars inside bottom-left of B -->
+    <rect x="22" y="75" width="7" height="11" rx="1" fill="url(#goldGrad)"/>
+    <rect x="32" y="67" width="7" height="19" rx="1" fill="url(#goldGrad)"/>
+    <rect x="42" y="58" width="7" height="28" rx="1" fill="url(#goldGrad)"/>
+    <!-- Dynamic sweeping upward arrow -->
+    <path d="M8 82C26 62 50 47 74 37L70 30L88 26L81 44L77 38C55 48 32 63 8 82Z" fill="url(#goldGrad)"/>
   </g>
 </svg>

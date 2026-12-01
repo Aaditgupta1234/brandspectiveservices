@@ -19,8 +19,8 @@ const serviceOptions = [
   "Custom E-Commerce Storefront",
 ];
 
-export const EnquiryModal: React.FC<EnquiryModalProps> = ({ 
-  isOpen, 
+export const EnquiryModal: React.FC<EnquiryModalProps> = ({
+  isOpen,
   onClose,
   defaultService = serviceOptions[0]
 }) => {
@@ -49,14 +49,14 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    
+
     // Construct WhatsApp direct message
-    const message = `*New Brand Enquiry - BrandSpective Services*%0A` +
+    const message = `*New Brand Enquiry - Brandspective Services*%0A` +
       `*Name:* ${encodeURIComponent(name)}%0A` +
       `*Brand:* ${encodeURIComponent(brandName)}%0A` +
       `*Phone:* ${encodeURIComponent(phone)}%0A` +
       `*Service Required:* ${encodeURIComponent(selectedService)}`;
-    
+
     setTimeout(() => {
       window.open(`https://wa.me/${brandConfig.contact.whatsappNumber}?text=${message}`, '_blank');
       onClose();
@@ -65,8 +65,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   };
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/60 backdrop-blur-sm animate-fade-in"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -75,13 +75,13 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Modal Dialog Card */}
-      <div className="relative w-full max-w-lg rounded-2xl bg-white border border-sand-300 shadow-2xl p-6 sm:p-8 z-10 text-left">
-        
+      <div className="relative w-full max-w-lg rounded-2xl bg-[#0F0F15] border border-gold-400/25 shadow-lifted p-6 sm:p-8 z-10 text-left">
+
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-lg text-ink-400 hover:text-ink-900 hover:bg-sand-100 transition-colors focus-ring"
+          className="absolute top-5 right-5 p-2 rounded-lg text-ink-400 hover:text-gold-200 hover:bg-white/5 transition-colors focus-ring"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
@@ -89,25 +89,25 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
 
         {submitted ? (
           <div className="py-12 text-center space-y-4">
-            <div className="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-semibold text-ink-900">Connecting to WhatsApp...</h3>
-            <p className="text-sm text-ink-500 max-w-xs mx-auto">
-              Opening a direct conversation with BrandSpective&apos;s senior growth team.
+            <h3 className="text-xl font-semibold text-white">Connecting to WhatsApp...</h3>
+            <p className="text-sm text-ink-300 max-w-xs mx-auto">
+              Opening a direct conversation with Brandspective&apos;s senior growth team.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[10px] font-mono uppercase tracking-wider text-cobalt-700 font-semibold mb-2">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold-950/80 border border-gold-400/30 text-[10px] font-mono uppercase tracking-wider text-gold-300 font-semibold mb-2">
                 <MessageSquare className="w-3 h-3" />
                 <span>Dehradun Growth HQ · Direct Connect</span>
               </div>
-              <h2 id="modal-title" className="text-2xl font-semibold text-ink-900 tracking-tight">
+              <h2 id="modal-title" className="text-2xl font-semibold text-white tracking-tight">
                 Let&apos;s discuss your brand.
               </h2>
-              <p className="text-xs text-ink-500 mt-1">
+              <p className="text-xs text-ink-300 mt-1">
                 Tell us about your requirements and we will review your brand within 24 hours.
               </p>
             </div>
@@ -115,8 +115,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
             <div className="space-y-4 pt-1">
               {/* Full Name */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-ink-700 mb-1.5">
-                  Your Name <span className="text-red-500">*</span>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-ink-200 mb-1.5">
+                  Your Name <span className="text-gold-400">*</span>
                 </label>
                 <input
                   type="text"
@@ -124,14 +124,14 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   placeholder="e.g. Aditi Sharma"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-sand-300 bg-sand-50/50 text-sm text-ink-900 placeholder-ink-300 focus:outline-none focus:ring-2 focus:ring-cobalt-700/20 focus:border-cobalt-700 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/10 bg-[#070709] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                 />
               </div>
 
               {/* Brand Name */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-ink-700 mb-1.5">
-                  Brand / Company Name <span className="text-red-500">*</span>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-ink-200 mb-1.5">
+                  Brand / Company Name <span className="text-gold-400">*</span>
                 </label>
                 <input
                   type="text"
@@ -139,14 +139,14 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   placeholder="e.g. Auric Organics"
                   value={brandName}
                   onChange={(e) => setBrandName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-sand-300 bg-sand-50/50 text-sm text-ink-900 placeholder-ink-300 focus:outline-none focus:ring-2 focus:ring-cobalt-700/20 focus:border-cobalt-700 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/10 bg-[#070709] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                 />
               </div>
 
               {/* Phone / WhatsApp */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-ink-700 mb-1.5">
-                  WhatsApp Number <span className="text-red-500">*</span>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-ink-200 mb-1.5">
+                  WhatsApp Number <span className="text-gold-400">*</span>
                 </label>
                 <input
                   type="tel"
@@ -154,19 +154,19 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   placeholder="e.g. +91 98765 43210"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-sand-300 bg-sand-50/50 text-sm text-ink-900 placeholder-ink-300 focus:outline-none focus:ring-2 focus:ring-cobalt-700/20 focus:border-cobalt-700 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/10 bg-[#070709] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                 />
               </div>
 
               {/* Service Required */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-ink-700 mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-ink-200 mb-1.5">
                   Primary Service Interest
                 </label>
                 <select
                   value={selectedService}
                   onChange={(e) => setSelectedService(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-sand-300 bg-sand-50/50 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-cobalt-700/20 focus:border-cobalt-700 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/10 bg-[#070709] text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                 >
                   {serviceOptions.map((opt) => (
                     <option key={opt} value={opt}>
@@ -181,7 +181,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-ink-900 text-white font-medium text-sm hover:bg-cobalt-700 active:scale-[0.99] transition-all duration-200 shadow-sm focus-ring"
+                className="w-full group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-gold-metallic text-obsidian-950 font-semibold text-sm active:scale-[0.99] transition-all duration-200 shadow-gold-glow focus-ring"
               >
                 <span>Connect via WhatsApp</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />

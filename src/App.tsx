@@ -22,7 +22,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#F8F9FA] text-ink-900 flex flex-col font-sans selection:bg-cobalt-700/15 selection:text-ink-900 antialiased">
+    <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#070709] text-ink-50 flex flex-col font-sans selection:bg-gold-400/25 selection:text-gold-100 antialiased">
       {/* 01. Refined Navigation Bar */}
       <Navbar onOpenContact={() => handleOpenContact()} />
 
@@ -42,7 +42,7 @@ export const App: React.FC = () => {
         {/* 06. Selected Work & Commercial Outcomes */}
         <SelectedWorkSection onOpenContact={() => handleOpenContact()} />
 
-        {/* 07. Why BrandSpective (Core Principles) */}
+        {/* 07. Why Brandspective (Core Principles) */}
         <WhyUsSection />
 
         {/* 08. About the Agency (Dehradun Heritage & National Scale) */}
@@ -59,8 +59,8 @@ export const App: React.FC = () => {
       <Footer onOpenContact={() => handleOpenContact()} />
 
       {/* Direct Quick-Inquiry Modal */}
-      <EnquiryModal 
-        isOpen={isEnquiryOpen} 
+      <EnquiryModal
+        isOpen={isEnquiryOpen}
         onClose={() => setIsEnquiryOpen(false)}
         defaultService={selectedService}
       />

@@ -4,18 +4,22 @@
 
 @layer base {
   :root {
-    --bg-canvas: #F8F9FA;
-    --text-primary: #1C1E23;
-    --text-secondary: #6A6D76;
-    --accent-cobalt: #1B588D;
-    --accent-slate: #58585A;
-    --border-subtle: #E1E3E8;
+    --bg-canvas: #070709;
+    --bg-surface: #0E0E14;
+    --text-primary: #F5F5F7;
+    --text-secondary: #A9A9B6;
+    --accent-gold: #D9B482;
+    --accent-gold-light: #EED7AD;
+    --accent-gold-dark: #B68B56;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-gold: rgba(217, 180, 130, 0.22);
   }
 
   html {
     scroll-behavior: smooth;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
+    color-scheme: dark;
   }
 
   body {
@@ -39,19 +43,40 @@
   font-weight: 400;
 }
 
-/* Subtle architectural grid pattern for editorial hero */
+/* Brushed Champagne Gold Metallic Utilities matching the new logo */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FAF0DF 0%, #E7CA9E 38%, #D9B482 68%, #B68B56 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gold-metallic {
+  background: linear-gradient(135deg, #EED7AD 0%, #D9B482 50%, #B68B56 100%);
+}
+
+.bg-gold-metallic:hover {
+  background: linear-gradient(135deg, #FAF0DF 0%, #E7CA9E 48%, #C89B62 100%);
+}
+
+.gold-hairline-h {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(217, 180, 130, 0.45) 50%, transparent 100%);
+}
+
+/* Subtle architectural grid pattern for obsidian surfaces */
 .editorial-grid-pattern {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(23, 25, 31, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 25, 31, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(217, 180, 130, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 180, 130, 0.045) 1px, transparent 1px);
 }
 
 .editorial-grid-dark {
   background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
 
 /* Restrained edge gradient mask for marquee */
@@ -67,7 +92,7 @@
 .focus-ring:focus-visible {
   outline: 2px solid transparent;
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px #F8F9FA, 0 0 0 4px #1B588D;
+  box-shadow: 0 0 0 2px #070709, 0 0 0 4px #D9B482;
 }
 
 @media (prefers-reduced-motion: reduce) {

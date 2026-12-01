@@ -7,57 +7,43 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: '#F8F9FA',
+        canvas: '#070709',
+        obsidian: {
+          950: '#050507',
+          900: '#070709',
+          850: '#0B0B0F',
+          800: '#101016',
+          750: '#14141C',
+          700: '#191922',
+          600: '#242430',
+          500: '#323241',
+        },
+        gold: {
+          50: '#FDF9F1',
+          100: '#FAF0DF',
+          200: '#EED7AD', // Logo specular highlight
+          300: '#E7CA9E', // Logo brushed champagne highlight
+          400: '#D9B482', // Primary luminous champagne gold
+          500: '#C89B62', // Mid-tone metallic gold
+          600: '#B68B56', // Logo warm bronze shadow
+          700: '#8F6A3D', // Deep antique bronze
+          800: '#634828',
+          900: '#3B2B17',
+          950: '#1C140B',
+        },
         ink: {
-          950: '#111215',
-          900: '#1C1E23', // Primary deep graphite typography
-          800: '#2E3037',
-          700: '#42454E',
-          600: '#58585A', // Exact official Logo Charcoal
-          500: '#6A6D76', // Muted secondary body text
-          400: '#8B8E97',
-          300: '#B5B8C1',
-          200: '#DADBDF',
-          100: '#ECEEF0',
-          50: '#F5F6F8',
+          50: '#F7F7FA',
+          100: '#ECECF1',
+          200: '#D4D4DC',
+          300: '#A9A9B6',
+          400: '#848494',
+          500: '#646473',
+          600: '#494956',
+          700: '#32323D',
+          800: '#202028',
+          900: '#121218',
+          950: '#08080B',
         },
-        cobalt: {
-          950: '#0C2237',
-          900: '#133857',
-          800: '#17476F',
-          700: '#1B588D', // Exact official Logo Blue (#1B588D)
-          600: '#1E6BB3',
-          500: '#2881D0',
-          400: '#4B9EE7',
-          300: '#81C1F3',
-          200: '#B9DCF9',
-          100: '#E0EFFC',
-          50: '#F0F6FD',
-        },
-        lavender: {
-          800: '#3D4556',
-          700: '#525C70',
-          600: '#67748C',
-          400: '#919EBA',
-          200: '#C9D2E3',
-          100: '#E4E8F1',
-          50: '#F3F5F9',
-        },
-        sand: {
-          50: '#FAFAFB',
-          100: '#F4F5F7',
-          200: '#ECEEF1',
-          300: '#E1E3E8', // Hairline borders
-          400: '#C9CCD4',
-          500: '#9FA3AE',
-        },
-        night: {
-          950: '#0A0D12',
-          900: '#0F141C', // Dark storytelling surface
-          800: '#161D28',
-          700: '#202938',
-          600: '#2C374A',
-        }
       },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
@@ -65,9 +51,10 @@ export default {
         editorial: ['Newsreader', 'Georgia', 'serif'],
       },
       boxShadow: {
-        'subtle': '0 1px 3px 0 rgba(23, 25, 31, 0.04), 0 1px 2px -1px rgba(23, 25, 31, 0.02)',
-        'card': '0 4px 20px -2px rgba(23, 25, 31, 0.05), 0 2px 6px -1px rgba(23, 25, 31, 0.03)',
-        'lifted': '0 12px 32px -4px rgba(23, 25, 31, 0.08), 0 4px 12px -2px rgba(23, 25, 31, 0.03)',
+        'subtle': '0 1px 3px 0 rgba(0, 0, 0, 0.45), 0 1px 2px -1px rgba(0, 0, 0, 0.35)',
+        'card': '0 10px 30px -6px rgba(0, 0, 0, 0.65), 0 2px 8px -2px rgba(0, 0, 0, 0.4)',
+        'lifted': '0 20px 44px -8px rgba(0, 0, 0, 0.75), 0 0 24px -6px rgba(217, 180, 130, 0.12)',
+        'gold-glow': '0 8px 28px -6px rgba(217, 180, 130, 0.28)',
       },
       animation: {
         'marquee': 'marquee 32s linear infinite',

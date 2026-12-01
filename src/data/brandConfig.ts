@@ -73,9 +73,9 @@ export interface BrandConfig {
 }
 
 export const brandConfig: BrandConfig = {
-  name: "BrandSpective Services",
-  shortName: "BrandSpective",
-  tagline: "Digital Marketing & E-Commerce Growth Agency",
+  name: "Brandspective Services",
+  shortName: "Brandspective",
+  tagline: "Performance Marketing Agency",
   subTagline: "Performance marketing, marketplace scale, and bespoke digital experiences for ambitious brands.",
   location: "Dehradun, Uttarakhand, India",
   address: "BrandSpective Services HQ, Dehradun, Uttarakhand 248001, India",

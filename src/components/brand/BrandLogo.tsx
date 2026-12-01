@@ -8,21 +8,17 @@ interface BrandLogoProps {
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = '',
-  variant = 'dark',
 }) => {
-  const isLight = variant === 'light';
   const baseUrl = import.meta.env.BASE_URL;
 
   return (
     <div className={`inline-flex items-center select-none ${className}`}>
-      {/* Official BrandSpective Logo Asset */}
       <img
-        src={`${baseUrl}${isLight ? 'logo-white.png' : 'logo.png'}`}
-        alt="BrandSpective Services"
-        className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+        src={`${baseUrl}logo-new.png`}
+        alt="Brandspective Services — Performance Marketing Agency"
+        className="h-9 sm:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
         loading="eager"
       />
     </div>
   );
 };
-
