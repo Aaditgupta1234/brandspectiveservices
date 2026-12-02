@@ -1,6 +1,8 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { brandConfig } from '../../data/brandConfig';
 import { ShieldCheck, Scale, BarChart2, Target } from 'lucide-react';
+import { Reveal } from '../brand/MotionPrimitives';
 
 export const WhyUsSection: React.FC = () => {
   const iconList = [Scale, ShieldCheck, BarChart2, Target];
@@ -8,89 +10,60 @@ export const WhyUsSection: React.FC = () => {
   return (
     <section
       id="why-us"
-      className="py-24 sm:py-32 bg-[#0B0B0F] border-b border-white/[0.08]"
+      className="py-16 sm:py-24 bg-[#070709] border-b border-white/[0.08]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Section Header */}
-        <div className="max-w-2xl text-left space-y-3">
+        <Reveal className="max-w-2xl text-left space-y-2">
           <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">
             Operating Philosophy
           </div>
-          <h2 className="text-3xl sm:text-5xl font-semibold text-white tracking-[-0.025em] leading-[1.12]">
-            Four principles that guide{' '}
-            <span className="font-editorial-italic font-normal text-gold-gradient block sm:inline">
-              every commercial decision.
+          <h2 className="text-3xl sm:text-5xl font-semibold text-white tracking-[-0.025em] leading-[1.1]">
+            Four rules we{' '}
+            <span className="font-editorial-italic font-normal text-gold-gradient">
+              never compromise.
             </span>
           </h2>
-          <p className="text-base text-ink-300 pt-2 leading-relaxed">
-            Agency relationships often fail due to misaligned incentives, junior handoffs, and obsession with vanity metrics. We built Brandspective on a foundation of operational candor and financial discipline.
-          </p>
-        </div>
+        </Reveal>
 
-        {/* 4 Principles Grid */}
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-left">
           {brandConfig.principles.map((principle, idx) => {
             const Icon = iconList[idx % iconList.length];
             return (
-              <div
+              <motion.div
                 key={principle.number}
-                className="group p-8 rounded-2xl bg-[#111118] border border-white/[0.08] hover:border-gold-400/40 hover:bg-[#14141D] transition-all duration-300 flex flex-col justify-between shadow-subtle"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.07 }}
+                whileHover={{ y: -4 }}
+                className="group p-6 rounded-2xl bg-[#0E0E14] border border-white/[0.08] hover:border-gold-400/45 transition-colors duration-200 flex flex-col justify-between shadow-subtle"
               >
                 <div>
-                  {/* Top Bar with Number and Icon */}
-                  <div className="flex items-center justify-between pb-6 border-b border-white/[0.08]">
-                    <span className="font-editorial text-3xl sm:text-4xl font-normal text-gold-gradient">
+                  <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+                    <span className="font-editorial text-3xl font-normal text-gold-gradient">
                       {principle.number}.
                     </span>
-                    <div className="w-10 h-10 rounded-xl bg-[#070709] border border-gold-400/25 flex items-center justify-center text-gold-300 group-hover:border-gold-400/50 transition-colors shadow-xs">
-                      <Icon className="w-5 h-5" />
+                    <div className="w-9 h-9 rounded-full bg-[#070709] border border-gold-400/25 flex items-center justify-center text-gold-300 group-hover:bg-gold-metallic group-hover:text-obsidian-950 transition-all">
+                      <Icon className="w-4 h-4" />
                     </div>
                   </div>
 
-                  {/* Title & Description */}
-                  <h3 className="text-xl sm:text-2xl font-semibold text-white pt-6 group-hover:text-gold-200 transition-colors">
+                  <h3 className="text-lg font-semibold text-white pt-4 group-hover:text-gold-200 transition-colors">
                     {principle.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base text-ink-300 leading-relaxed pt-3">
+                  <p className="text-xs sm:text-sm text-ink-300 leading-relaxed pt-2">
                     {principle.description}
                   </p>
                 </div>
 
-                {/* Practical In-Market Application */}
-                <div className="mt-8 pt-5 bg-[#09090D] -mx-4 -mb-4 p-4 rounded-xl border border-white/[0.08]">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-gold-400 font-semibold mb-1">
-                    HOW THIS APPLIES TO YOUR BRAND:
-                  </div>
-                  <div className="text-xs text-ink-200 font-medium leading-normal">
-                    {principle.practicalApplication}
-                  </div>
+                <div className="mt-5 pt-3 border-t border-white/[0.08] text-[11px] font-mono text-gold-300/90">
+                  {principle.practicalApplication}
                 </div>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
-
-        {/* Comparison Strip: Us vs Standard Agencies */}
-        <div className="mt-16 rounded-2xl border border-gold-400/25 bg-[#101016] p-6 sm:p-8 text-left">
-          <div className="text-xs font-mono uppercase tracking-wider text-gold-400 mb-4">
-            COMMERCIAL STANDARD OF ACCOUNTABILITY
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-            <div className="space-y-1.5 border-l-2 border-gold-400 pl-4">
-              <div className="font-semibold text-white">Direct Senior Access</div>
-              <p className="text-xs text-ink-300">You communicate directly with strategists who hold ad account logins and write campaign copy.</p>
-            </div>
-            <div className="space-y-1.5 border-l-2 border-gold-400 pl-4">
-              <div className="font-semibold text-white">Net Margin Focus</div>
-              <p className="text-xs text-ink-300">We optimize for bottom-line contribution margin, not just inflated top-line ROAS screenshots.</p>
-            </div>
-            <div className="space-y-1.5 border-l-2 border-gold-400 pl-4">
-              <div className="font-semibold text-white">Agile Inventory Pacing</div>
-              <p className="text-xs text-ink-300">Ad budgets are dynamically synchronized with warehouse stock levels to eliminate out-of-stock waste.</p>
-            </div>
-          </div>
         </div>
 
       </div>

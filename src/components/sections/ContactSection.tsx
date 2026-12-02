@@ -31,7 +31,7 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="py-24 sm:py-32 bg-[#070709] border-b border-white/[0.08] relative"
+      className="py-20 sm:py-28 bg-[#0B0B0F] border-b border-white/[0.08] relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -49,8 +49,8 @@ export const ContactSection: React.FC = () => {
                   move count.
                 </span>
               </h2>
-              <p className="text-base text-ink-300 pt-1 leading-relaxed">
-                Whether you need to scale marketplace sales on Amazon and Flipkart, untangle ad fatigue on Meta, or launch a custom e-commerce storefront, we welcome a thoughtful conversation.
+              <p className="text-sm sm:text-base text-ink-300 pt-1 leading-relaxed">
+                Scaling Amazon, Flipkart, Quick Commerce, Meta, Google, or a custom Shopify storefront? Let&apos;s talk.
               </p>
             </div>
 

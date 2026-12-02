@@ -45,10 +45,21 @@
 
 /* Brushed Champagne Gold Metallic Utilities matching the new logo */
 .text-gold-gradient {
-  background: linear-gradient(135deg, #FAF0DF 0%, #E7CA9E 38%, #D9B482 68%, #B68B56 100%);
+  background: linear-gradient(120deg, #FAF0DF 0%, #E7CA9E 32%, #D9B482 55%, #FAF0DF 75%, #B68B56 100%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: goldShimmer 6s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 .bg-gold-metallic {

@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
 import { Navbar } from './components/layout/Navbar';
+import { ScrollProgressBar } from './components/brand/MotionPrimitives';
 import { HeroSection } from './components/sections/HeroSection';
 import { PlatformsSection } from './components/sections/PlatformsSection';
 import { ServicesSection } from './components/sections/ServicesSection';
-import { ApproachSection } from './components/sections/ApproachSection';
 import { SelectedWorkSection } from './components/sections/SelectedWorkSection';
+import { ApproachSection } from './components/sections/ApproachSection';
+import { ShowOffSection } from './components/sections/ShowOffSection';
 import { WhyUsSection } from './components/sections/WhyUsSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { TestimonialsSection } from './components/sections/TestimonialsSection';
+import { FaqSection } from './components/sections/FaqSection';
+import { PreFooterCtaSection } from './components/sections/PreFooterCtaSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { Footer } from './components/layout/Footer';
 import { EnquiryModal } from './components/lead-capture/EnquiryModal';
@@ -23,39 +27,51 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#070709] text-ink-50 flex flex-col font-sans selection:bg-gold-400/25 selection:text-gold-100 antialiased">
-      {/* 01. Refined Navigation Bar */}
+      {/* Top Brushed Gold Scroll Progress Indicator */}
+      <ScrollProgressBar />
+
+      {/* 01. Pill Navigation Bar */}
       <Navbar onOpenContact={() => handleOpenContact()} />
 
       <main className="flex-1 w-full max-w-[100vw] overflow-x-hidden">
-        {/* 02. Asymmetric Editorial Hero */}
+        {/* 02. Kinetic Branded Hero & Channel Marquee */}
         <HeroSection onOpenContact={() => handleOpenContact()} />
 
-        {/* 03. Advertising Platforms & Channels */}
+        {/* 03. Channel Mastery Cards */}
         <PlatformsSection />
 
-        {/* 04. Service Architecture (3 Groups, 8 Services) */}
+        {/* 04. Sticky Split Service Architecture */}
         <ServicesSection onSelectService={(s) => handleOpenContact(s)} />
 
-        {/* 05. Our Approach (Disciplined 90-Day Progression) */}
-        <ApproachSection onOpenContact={() => handleOpenContact()} />
-
-        {/* 06. Selected Work & Commercial Outcomes */}
+        {/* 05. Selected Work Showcase Deck */}
         <SelectedWorkSection onOpenContact={() => handleOpenContact()} />
 
-        {/* 07. Why Brandspective (Core Principles) */}
+        {/* 06. Interactive Growth Loop */}
+        <ApproachSection onOpenContact={() => handleOpenContact()} />
+
+        {/* 07. Show-Off Section (Animated Count-Up Proof) */}
+        <ShowOffSection onOpenContact={() => handleOpenContact()} />
+
+        {/* 08. Operating Philosophy */}
         <WhyUsSection />
 
-        {/* 08. About the Agency (Dehradun Heritage & National Scale) */}
+        {/* 09. Brandspective Who? */}
         <AboutSection onOpenContact={() => handleOpenContact()} />
 
-        {/* 09. Client Perspectives & Testimonials */}
+        {/* 10. Client Perspectives */}
         <TestimonialsSection onOpenContact={() => handleOpenContact()} />
 
-        {/* 10. Contact & Growth Inquiry */}
+        {/* 11. Frequently Asked Questions */}
+        <FaqSection />
+
+        {/* 12. Bold Branded Pre-Footer CTA */}
+        <PreFooterCtaSection onOpenContact={() => handleOpenContact()} />
+
+        {/* 13. Contact & Growth Inquiry */}
         <ContactSection />
       </main>
 
-      {/* 11. Editorial Footer */}
+      {/* 14. Structured Footer */}
       <Footer onOpenContact={() => handleOpenContact()} />
 
       {/* Direct Quick-Inquiry Modal */}

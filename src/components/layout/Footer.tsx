@@ -63,6 +63,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                 <li><a href="#approach" className="hover:text-gold-200 transition-colors">Our Approach</a></li>
                 <li><a href="#why-us" className="hover:text-gold-200 transition-colors">Why Brandspective</a></li>
                 <li><a href="#about" className="hover:text-gold-200 transition-colors">About Agency</a></li>
+                <li><a href="#faq" className="hover:text-gold-200 transition-colors">FAQ</a></li>
               </ul>
             </div>
 
