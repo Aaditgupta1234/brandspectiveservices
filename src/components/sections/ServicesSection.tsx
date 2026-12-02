@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { brandConfig, ServiceItem } from '../../data/brandConfig';
-import { Reveal } from '../brand/MotionPrimitives';
 
 interface ServicesSectionProps {
   onSelectService?: (serviceTitle?: string) => void;
@@ -19,6 +18,7 @@ const filterOptions: CategoryFilter[] = [
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectService }) => {
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>('All');
+  const baseUrl = import.meta.env.BASE_URL;
 
   const allServices: ServiceItem[] = brandConfig.serviceGroups.flatMap((g) => g.services);
   const visibleServices =
@@ -35,8 +35,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-          {/* Left Sticky Column */}
-          <Reveal className="lg:col-span-5 lg:sticky lg:top-28 text-left space-y-5">
+          {/* Left Sticky Column (sticks smoothly now that ancestors use overflow-x-clip) */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24 text-left space-y-5">
             <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">
               What We Do
             </div>
@@ -80,7 +80,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               })}
             </div>
 
-            <div className="pt-2">
+            <div className="pt-1">
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.03 }}
@@ -92,7 +92,28 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </motion.button>
             </div>
-          </Reveal>
+
+            {/* Branded Visual Anchor Card inside Sticky Sidebar to keep left side visually rich */}
+            <div className="hidden lg:block pt-3">
+              <div className="relative rounded-2xl bg-gradient-to-br from-[#13131C] via-[#0E0E14] to-[#1A140C] border border-gold-400/25 p-5 overflow-hidden">
+                <img
+                  src={`${baseUrl}logo-emblem-new.png`}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute -bottom-3 -right-2 w-24 h-auto opacity-[0.12] pointer-events-none select-none"
+                />
+                <div className="text-[10px] font-mono uppercase tracking-widest text-gold-400">
+                  BRANDSPECTIVE EDGE
+                </div>
+                <div className="text-sm font-semibold text-white mt-1.5">
+                  {visibleServices.length} Active Growth {visibleServices.length === 1 ? 'Capability' : 'Capabilities'}
+                </div>
+                <p className="text-xs text-ink-300 mt-1 max-w-[260px]">
+                  Every channel operates under one senior strategist tied to net contribution margin.
+                </p>
+              </div>
+            </div>
+          </div>
 
           {/* Right Column: Compact Animated Service Cards Grid */}
           <motion.div

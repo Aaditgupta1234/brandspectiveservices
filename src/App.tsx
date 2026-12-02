@@ -26,14 +26,14 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#070709] text-ink-50 flex flex-col font-sans selection:bg-gold-400/25 selection:text-gold-100 antialiased">
+    <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip bg-[#070709] text-ink-50 flex flex-col font-sans selection:bg-gold-400/25 selection:text-gold-100 antialiased">
       {/* Top Brushed Gold Scroll Progress Indicator */}
       <ScrollProgressBar />
 
       {/* 01. Pill Navigation Bar */}
       <Navbar onOpenContact={() => handleOpenContact()} />
 
-      <main className="flex-1 w-full max-w-[100vw] overflow-x-hidden">
+      <main className="flex-1 w-full max-w-[100vw] overflow-x-clip">
         {/* 02. Kinetic Branded Hero & Channel Marquee */}
         <HeroSection onOpenContact={() => handleOpenContact()} />
 
