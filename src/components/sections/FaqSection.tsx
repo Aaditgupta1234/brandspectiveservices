@@ -14,7 +14,7 @@ export const FaqSection: React.FC = () => {
   return (
     <section
       id="faq"
-      className="py-16 sm:py-24 bg-[#0B0B0F] border-b border-white/[0.08]"
+      className="py-16 sm:py-24 bg-[#030304] border-b border-white/[0.08]"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -42,8 +42,8 @@ export const FaqSection: React.FC = () => {
                 transition={{ duration: 0.35, delay: idx * 0.04 }}
                 className={`rounded-2xl border transition-colors duration-200 ${
                   isOpen
-                    ? 'bg-[#111119] border-gold-400/45 shadow-subtle'
-                    : 'bg-[#0E0E14] border-white/[0.08] hover:border-white/20'
+                    ? 'bg-[#0A0A0C] border-gold-400/45 shadow-subtle'
+                    : 'bg-[#060608] border-white/[0.08] hover:border-white/20'
                 }`}
               >
                 <button
@@ -62,7 +62,7 @@ export const FaqSection: React.FC = () => {
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-colors ${
                       isOpen
                         ? 'bg-gold-metallic text-obsidian-950 border-transparent'
-                        : 'bg-[#070709] text-gold-300 border-gold-400/25'
+                        : 'bg-[#000000] text-gold-300 border-gold-400/25'
                     }`}
                   >
                     {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}

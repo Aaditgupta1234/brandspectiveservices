@@ -32,7 +32,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ onOpen
   return (
     <section
       id="testimonials"
-      className="py-16 sm:py-24 bg-[#070709] border-b border-white/[0.08]"
+      className="py-16 sm:py-24 bg-[#000000] border-b border-white/[0.08]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -67,7 +67,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ onOpen
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
               whileHover={{ y: -4 }}
-              className="p-7 rounded-2xl bg-[#0E0E14] border border-white/[0.08] flex flex-col justify-between hover:border-gold-400/45 transition-colors shadow-subtle"
+              className="p-7 rounded-2xl bg-[#060608] border border-white/[0.08] flex flex-col justify-between hover:border-gold-400/45 transition-colors shadow-subtle"
             >
               <div>
                 <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">

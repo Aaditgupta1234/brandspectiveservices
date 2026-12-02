@@ -9,7 +9,7 @@ interface ShowOffSectionProps {
 
 export const ShowOffSection: React.FC<ShowOffSectionProps> = ({ onOpenContact }) => {
   return (
-    <section className="py-16 sm:py-20 bg-[#0B0B0F] border-b border-white/[0.08]">
+    <section className="py-16 sm:py-20 bg-[#030304] border-b border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 text-left">
@@ -38,7 +38,7 @@ export const ShowOffSection: React.FC<ShowOffSectionProps> = ({ onOpenContact })
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.45, delay: 0 }}
             whileHover={{ y: -4 }}
-            className="p-6 rounded-2xl bg-[#111118] border border-white/[0.08] hover:border-gold-400/50 transition-colors flex flex-col justify-between min-h-[185px]"
+            className="p-6 rounded-2xl bg-[#08080A] border border-white/[0.08] hover:border-gold-400/50 transition-colors flex flex-col justify-between min-h-[185px]"
           >
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-widest text-ink-400">ROAS BENCHMARK</span>
@@ -57,7 +57,7 @@ export const ShowOffSection: React.FC<ShowOffSectionProps> = ({ onOpenContact })
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.45, delay: 0.08 }}
             whileHover={{ y: -4 }}
-            className="p-6 rounded-2xl bg-[#111118] border border-white/[0.08] hover:border-gold-400/50 transition-colors flex flex-col justify-between min-h-[185px]"
+            className="p-6 rounded-2xl bg-[#08080A] border border-white/[0.08] hover:border-gold-400/50 transition-colors flex flex-col justify-between min-h-[185px]"
           >
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-widest text-ink-400">AD EFFICIENCY</span>
@@ -76,7 +76,7 @@ export const ShowOffSection: React.FC<ShowOffSectionProps> = ({ onOpenContact })
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.45, delay: 0.16 }}
             whileHover={{ y: -4 }}
-            className="p-6 rounded-2xl bg-[#111118] border border-white/[0.08] hover:border-gold-400/50 transition-colors flex flex-col justify-between min-h-[185px]"
+            className="p-6 rounded-2xl bg-[#08080A] border border-white/[0.08] hover:border-gold-400/50 transition-colors flex flex-col justify-between min-h-[185px]"
           >
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-widest text-ink-400">SPEED TO CHECKOUT</span>
@@ -95,7 +95,7 @@ export const ShowOffSection: React.FC<ShowOffSectionProps> = ({ onOpenContact })
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.45, delay: 0.24 }}
             whileHover={{ y: -4 }}
-            className="p-6 rounded-2xl bg-gradient-to-br from-[#1C150C] via-[#121219] to-[#0E0E14] border border-gold-400/40 flex flex-col justify-between min-h-[185px]"
+            className="p-6 rounded-2xl bg-gradient-to-br from-[#120D06] via-[#0A0A0C] to-[#060608] border border-gold-400/40 flex flex-col justify-between min-h-[185px]"
           >
             <div className="text-[10px] font-mono uppercase tracking-widest text-gold-300">
               SENIOR ACCESS

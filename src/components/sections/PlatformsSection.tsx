@@ -7,7 +7,7 @@ export const PlatformsSection: React.FC = () => {
   return (
     <section
       id="platforms"
-      className="py-14 sm:py-16 bg-[#0B0B0F] border-b border-white/[0.08]"
+      className="py-14 sm:py-16 bg-[#030304] border-b border-white/[0.08]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -35,14 +35,14 @@ export const PlatformsSection: React.FC = () => {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -4 }}
-              className="group p-5 rounded-2xl bg-[#111118] border border-white/[0.08] hover:border-gold-400/50 transition-colors duration-200 shadow-subtle flex flex-col justify-between text-left"
+              className="group p-5 rounded-2xl bg-[#08080A] border border-white/[0.08] hover:border-gold-400/50 transition-colors duration-200 shadow-subtle flex flex-col justify-between text-left"
             >
               <div>
                 <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-gold-400">
                     {platform.badge}
                   </span>
-                  <div className="w-7 h-7 rounded-full bg-[#070709] border border-gold-400/30 flex items-center justify-center text-[10px] font-bold text-gold-300 group-hover:bg-gold-metallic group-hover:text-obsidian-950 transition-all">
+                  <div className="w-7 h-7 rounded-full bg-[#000000] border border-gold-400/30 flex items-center justify-center text-[10px] font-bold text-gold-300 group-hover:bg-gold-metallic group-hover:text-obsidian-950 transition-all">
                     {platform.name.slice(0, 2).toUpperCase()}
                   </div>
                 </div>
@@ -59,7 +59,7 @@ export const PlatformsSection: React.FC = () => {
                 {platform.channels.map((ch) => (
                   <span
                     key={ch}
-                    className="text-[10px] font-medium text-ink-200 bg-[#070709] px-2.5 py-0.5 rounded-full border border-white/10"
+                    className="text-[10px] font-medium text-ink-200 bg-[#000000] px-2.5 py-0.5 rounded-full border border-white/10"
                   >
                     {ch}
                   </span>

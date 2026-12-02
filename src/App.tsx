@@ -26,7 +26,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip bg-[#070709] text-ink-50 flex flex-col font-sans selection:bg-gold-400/25 selection:text-gold-100 antialiased">
+    <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip bg-[#000000] text-ink-50 flex flex-col font-sans selection:bg-gold-400/25 selection:text-gold-100 antialiased">
       {/* Top Brushed Gold Scroll Progress Indicator */}
       <ScrollProgressBar />
 

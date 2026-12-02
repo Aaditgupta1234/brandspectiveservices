@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'py-2.5 bg-[#070709]/90 backdrop-blur-xl border-b border-gold-400/20 shadow-subtle'
+          ? 'py-2.5 bg-[#000000]/90 backdrop-blur-xl border-b border-gold-400/20 shadow-subtle'
           : 'py-4 bg-transparent'
       }`}
     >
@@ -61,7 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
         {/* Centered Pill Navigation Capsule */}
         <nav
           aria-label="Main Navigation"
-          className="hidden md:flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#111118]/90 backdrop-blur-md border border-gold-400/25 shadow-card"
+          className="hidden md:flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#08080A]/90 backdrop-blur-md border border-gold-400/25 shadow-card"
         >
           {brandConfig.navigation.map((item) => (
             <a
@@ -93,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2.5 rounded-full text-ink-100 bg-[#121218] hover:bg-obsidian-800 border border-gold-400/25 focus-ring transition-colors"
+            className="p-2.5 rounded-full text-ink-100 bg-[#0A0A0C] hover:bg-obsidian-800 border border-gold-400/25 focus-ring transition-colors"
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMobileMenuOpen}
           >
@@ -105,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
 
       {/* Mobile Drawer Navigation */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 top-[68px] z-50 bg-[#070709] border-t border-gold-400/20 flex flex-col justify-between p-6 sm:hidden overflow-y-auto">
+        <div className="fixed inset-0 top-[68px] z-50 bg-[#000000] border-t border-gold-400/20 flex flex-col justify-between p-6 sm:hidden overflow-y-auto">
           <div className="space-y-6 pt-4">
             <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">
               Brandspective Navigation

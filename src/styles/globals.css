@@ -4,8 +4,8 @@
 
 @layer base {
   :root {
-    --bg-canvas: #070709;
-    --bg-surface: #0E0E14;
+    --bg-canvas: #000000;
+    --bg-surface: #060608;
     --text-primary: #F5F5F7;
     --text-secondary: #A9A9B6;
     --accent-gold: #D9B482;
@@ -103,7 +103,7 @@
 .focus-ring:focus-visible {
   outline: 2px solid transparent;
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px #070709, 0 0 0 4px #D9B482;
+  box-shadow: 0 0 0 2px #000000, 0 0 0 4px #D9B482;
 }
 
 @media (prefers-reduced-motion: reduce) {

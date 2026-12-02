@@ -29,7 +29,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   return (
     <section
       id="services"
-      className="py-16 sm:py-24 bg-[#070709] border-b border-white/[0.08]"
+      className="py-16 sm:py-24 bg-[#000000] border-b border-white/[0.08]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -64,7 +64,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                     className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-150 border ${
                       isActive
                         ? 'text-obsidian-950 border-transparent font-semibold'
-                        : 'bg-[#101016] text-ink-200 border-white/10 hover:border-gold-400/40 hover:text-gold-200'
+                        : 'bg-[#08080A] text-ink-200 border-white/10 hover:border-gold-400/40 hover:text-gold-200'
                     }`}
                   >
                     {isActive && (
@@ -95,7 +95,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
             {/* Branded Visual Anchor Card inside Sticky Sidebar to keep left side visually rich */}
             <div className="hidden lg:block pt-3">
-              <div className="relative rounded-2xl bg-gradient-to-br from-[#13131C] via-[#0E0E14] to-[#1A140C] border border-gold-400/25 p-5 overflow-hidden">
+              <div className="relative rounded-2xl bg-gradient-to-br from-[#0B0B0D] via-[#060608] to-[#110C06] border border-gold-400/25 p-5 overflow-hidden">
                 <img
                   src={`${baseUrl}logo-emblem-new.png`}
                   alt=""
@@ -130,7 +130,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.35, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
                   whileHover={{ y: -4 }}
-                  className="group rounded-2xl bg-[#0D0D13] border border-white/15 hover:border-gold-400/55 p-6 flex flex-col justify-between transition-colors duration-200 hover:bg-[#111119] shadow-subtle"
+                  className="group rounded-2xl bg-[#070708] border border-white/15 hover:border-gold-400/55 p-6 flex flex-col justify-between transition-colors duration-200 hover:bg-[#0A0A0C] shadow-subtle"
                 >
                   <div>
                     <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
@@ -154,7 +154,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                       {service.deliverables.map((item) => (
                         <span
                           key={item}
-                          className="text-[10px] font-mono text-ink-200 bg-[#070709] px-2.5 py-1 rounded-full border border-white/10"
+                          className="text-[10px] font-mono text-ink-200 bg-[#000000] px-2.5 py-1 rounded-full border border-white/10"
                         >
                           {item}
                         </span>
@@ -169,7 +169,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                     <button
                       type="button"
                       onClick={() => onSelectService?.(service.title)}
-                      className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#161620] border border-gold-400/35 text-gold-300 text-xs font-medium hover:bg-gold-metallic hover:text-obsidian-950 hover:border-transparent transition-all"
+                      className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#0D0D10] border border-gold-400/35 text-gold-300 text-xs font-medium hover:bg-gold-metallic hover:text-obsidian-950 hover:border-transparent transition-all"
                     >
                       <span>Know More</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />

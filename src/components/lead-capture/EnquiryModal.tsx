@@ -75,7 +75,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Modal Dialog Card */}
-      <div className="relative w-full max-w-lg rounded-2xl bg-[#0F0F15] border border-gold-400/25 shadow-lifted p-6 sm:p-8 z-10 text-left">
+      <div className="relative w-full max-w-lg rounded-2xl bg-[#070708] border border-gold-400/25 shadow-lifted p-6 sm:p-8 z-10 text-left">
 
         {/* Close Button */}
         <button
@@ -124,7 +124,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   placeholder="e.g. Aditi Sharma"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/10 bg-[#070709] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/10 bg-[#000000] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                 />
               </div>
 
@@ -139,7 +139,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   placeholder="e.g. Auric Organics"
                   value={brandName}
                   onChange={(e) => setBrandName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/10 bg-[#070709] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/10 bg-[#000000] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                 />
               </div>
 
@@ -154,7 +154,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   placeholder="e.g. +91 98765 43210"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/10 bg-[#070709] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/10 bg-[#000000] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                 />
               </div>
 
@@ -166,7 +166,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                 <select
                   value={selectedService}
                   onChange={(e) => setSelectedService(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/10 bg-[#070709] text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/10 bg-[#000000] text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                 >
                   {serviceOptions.map((opt) => (
                     <option key={opt} value={opt}>

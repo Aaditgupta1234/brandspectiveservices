@@ -31,7 +31,7 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-28 bg-[#0B0B0F] border-b border-white/[0.08] relative"
+      className="py-20 sm:py-28 bg-[#030304] border-b border-white/[0.08] relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -62,7 +62,7 @@ export const ContactSection: React.FC = () => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-5 rounded-xl bg-[#0E0E14] border border-white/10 hover:border-emerald-500/45 hover:bg-emerald-950/20 transition-all duration-200 flex items-center justify-between shadow-subtle"
+                className="group p-5 rounded-xl bg-[#060608] border border-white/10 hover:border-emerald-500/45 hover:bg-emerald-950/20 transition-all duration-200 flex items-center justify-between shadow-subtle"
               >
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
@@ -83,7 +83,7 @@ export const ContactSection: React.FC = () => {
               {/* Email Direct */}
               <a
                 href={`mailto:${brandConfig.contact.email}`}
-                className="group p-5 rounded-xl bg-[#0E0E14] border border-white/10 hover:border-gold-400/45 hover:bg-gold-950/20 transition-all duration-200 flex items-center justify-between shadow-subtle"
+                className="group p-5 rounded-xl bg-[#060608] border border-white/10 hover:border-gold-400/45 hover:bg-gold-950/20 transition-all duration-200 flex items-center justify-between shadow-subtle"
               >
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-lg bg-gold-950/90 border border-gold-400/30 flex items-center justify-center text-gold-300 group-hover:scale-105 transition-transform">
@@ -104,7 +104,7 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Studio Coordinates */}
-            <div className="p-6 rounded-xl bg-[#0E0E14] border border-white/10 shadow-subtle space-y-3 text-xs text-ink-300">
+            <div className="p-6 rounded-xl bg-[#060608] border border-white/10 shadow-subtle space-y-3 text-xs text-ink-300">
               <div className="flex items-center gap-2 text-white font-semibold">
                 <MapPin className="w-4 h-4 text-gold-400" />
                 <span>Headquarters &amp; Studio</span>
@@ -123,7 +123,7 @@ export const ContactSection: React.FC = () => {
 
           {/* Right Column: Structured Inquiry Form (Spans 7 cols) */}
           <div className="lg:col-span-7">
-            <div className="p-8 sm:p-10 rounded-2xl bg-[#0E0E14] border border-gold-400/20 shadow-card text-left">
+            <div className="p-8 sm:p-10 rounded-2xl bg-[#060608] border border-gold-400/20 shadow-card text-left">
 
               {submitted ? (
                 <div className="py-12 text-center space-y-4">
@@ -170,7 +170,7 @@ export const ContactSection: React.FC = () => {
                         placeholder="e.g. Rahul Sharma"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-white/10 bg-[#070709] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
+                        className="w-full px-4 py-3 rounded-lg border border-white/10 bg-[#000000] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                       />
                     </div>
 
@@ -184,7 +184,7 @@ export const ContactSection: React.FC = () => {
                         placeholder="e.g. rahul@brand.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-white/10 bg-[#070709] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
+                        className="w-full px-4 py-3 rounded-lg border border-white/10 bg-[#000000] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                       />
                     </div>
                   </div>
@@ -201,7 +201,7 @@ export const ContactSection: React.FC = () => {
                         placeholder="e.g. Acme Naturals"
                         value={formData.brand}
                         onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-white/10 bg-[#070709] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
+                        className="w-full px-4 py-3 rounded-lg border border-white/10 bg-[#000000] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                       />
                     </div>
 
@@ -212,7 +212,7 @@ export const ContactSection: React.FC = () => {
                       <select
                         value={formData.service}
                         onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-white/10 bg-[#070709] text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
+                        className="w-full px-4 py-3 rounded-lg border border-white/10 bg-[#000000] text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                       >
                         <option value="Marketplace Growth (Amazon / Flipkart)">Marketplace Growth (Amazon / Flipkart)</option>
                         <option value="Quick Commerce Scaling (Blinkit, Zepto, Instamart)">Quick Commerce Scaling (Blinkit, Zepto, Instamart)</option>
@@ -232,7 +232,7 @@ export const ContactSection: React.FC = () => {
                     <select
                       value={formData.monthlySpend}
                       onChange={(e) => setFormData({ ...formData, monthlySpend: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-white/10 bg-[#070709] text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
+                      className="w-full px-4 py-3 rounded-lg border border-white/10 bg-[#000000] text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                     >
                       <option value="< ₹1,00,000 / month">&lt; ₹1,00,000 / month (Early Stage)</option>
                       <option value="₹1L – ₹5L per month">₹1,00,000 – ₹5,00,000 / month (Growth)</option>
@@ -252,7 +252,7 @@ export const ContactSection: React.FC = () => {
                       placeholder="Tell us about your brand, your current ROAS or conversion bottlenecks, and what you aim to achieve over the next 90 days..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-white/10 bg-[#070709] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors resize-none"
+                      className="w-full px-4 py-3 rounded-lg border border-white/10 bg-[#000000] text-sm text-white placeholder-ink-500 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors resize-none"
                     />
                   </div>
 

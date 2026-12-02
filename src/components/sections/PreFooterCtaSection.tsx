@@ -11,9 +11,9 @@ export const PreFooterCtaSection: React.FC<PreFooterCtaSectionProps> = ({ onOpen
   const baseUrl = import.meta.env.BASE_URL;
 
   return (
-    <section className="py-16 sm:py-20 bg-[#070709] border-b border-white/[0.08] relative overflow-hidden">
+    <section className="py-16 sm:py-20 bg-[#000000] border-b border-white/[0.08] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="relative rounded-[28px] bg-gradient-to-br from-[#17120C] via-[#0E0E14] to-[#111118] border border-gold-400/35 p-8 sm:p-14 text-center overflow-hidden shadow-lifted">
+        <Reveal className="relative rounded-[28px] bg-gradient-to-br from-[#17120C] via-[#060608] to-[#08080A] border border-gold-400/35 p-8 sm:p-14 text-center overflow-hidden shadow-lifted">
 
           <motion.div
             animate={{ opacity: [0.45, 0.8, 0.45] }}

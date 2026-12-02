@@ -13,14 +13,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
   return (
     <section
       id="about"
-      className="py-16 sm:py-24 bg-[#0B0B0F] border-b border-white/[0.08]"
+      className="py-16 sm:py-24 bg-[#030304] border-b border-white/[0.08]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch text-left">
 
           {/* Left Identity Block (7 cols) */}
-          <Reveal className="lg:col-span-7 rounded-[24px] bg-[#070709] border border-white/[0.08] p-7 sm:p-10 flex flex-col justify-between space-y-6">
+          <Reveal className="lg:col-span-7 rounded-[24px] bg-[#000000] border border-white/[0.08] p-7 sm:p-10 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">
                 Brandspective Who?
@@ -39,15 +39,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <motion.div whileHover={{ y: -3 }} className="p-4 rounded-xl bg-[#0E0E14] border border-white/10 hover:border-gold-400/35 transition-colors">
+              <motion.div whileHover={{ y: -3 }} className="p-4 rounded-xl bg-[#060608] border border-white/10 hover:border-gold-400/35 transition-colors">
                 <div className="text-xs font-semibold text-gold-300">Long-Haul Partners</div>
                 <p className="text-xs text-ink-300 mt-1">Margin-first scale.</p>
               </motion.div>
-              <motion.div whileHover={{ y: -3 }} className="p-4 rounded-xl bg-[#0E0E14] border border-white/10 hover:border-gold-400/35 transition-colors">
+              <motion.div whileHover={{ y: -3 }} className="p-4 rounded-xl bg-[#060608] border border-white/10 hover:border-gold-400/35 transition-colors">
                 <div className="text-xs font-semibold text-gold-300">An Open Book</div>
                 <p className="text-xs text-ink-300 mt-1">Honest weekly numbers.</p>
               </motion.div>
-              <motion.div whileHover={{ y: -3 }} className="p-4 rounded-xl bg-[#0E0E14] border border-white/10 hover:border-gold-400/35 transition-colors">
+              <motion.div whileHover={{ y: -3 }} className="p-4 rounded-xl bg-[#060608] border border-white/10 hover:border-gold-400/35 transition-colors">
                 <div className="text-xs font-semibold text-gold-300">Zero Handoffs</div>
                 <p className="text-xs text-ink-300 mt-1">Direct senior access.</p>
               </motion.div>
@@ -68,7 +68,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
           </Reveal>
 
           {/* Right Branded Studio Plate (5 cols) */}
-          <Reveal delay={0.1} className="lg:col-span-5 rounded-[24px] bg-[#0E0E14] border border-gold-400/30 p-7 sm:p-8 shadow-card flex flex-col justify-between space-y-5 relative overflow-hidden">
+          <Reveal delay={0.1} className="lg:col-span-5 rounded-[24px] bg-[#060608] border border-gold-400/30 p-7 sm:p-8 shadow-card flex flex-col justify-between space-y-5 relative overflow-hidden">
             <img
               src={`${baseUrl}logo-emblem-new.png`}
               alt=""
@@ -90,7 +90,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
               </div>
             </div>
 
-            <div className="relative grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-[#070709] border border-white/10 text-xs font-mono">
+            <div className="relative grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-[#000000] border border-white/10 text-xs font-mono">
               <div>
                 <span className="text-ink-400 block text-[10px]">COORDINATES</span>
                 <span className="text-gold-200 font-semibold">30.31° N, 78.03° E</span>

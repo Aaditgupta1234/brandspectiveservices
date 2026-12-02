@@ -17,7 +17,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
   )}`;
 
   return (
-    <footer className="bg-[#050507] border-t border-gold-400/20 text-ink-300">
+    <footer className="bg-[#000000] border-t border-gold-400/20 text-ink-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
 
         {/* Top Row: Brand & Manifesto */}

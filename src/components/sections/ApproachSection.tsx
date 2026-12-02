@@ -16,7 +16,7 @@ export const ApproachSection: React.FC<ApproachSectionProps> = ({ onOpenContact 
   return (
     <section
       id="approach"
-      className="py-16 sm:py-24 bg-[#070709] text-white relative overflow-hidden border-b border-white/[0.08]"
+      className="py-16 sm:py-24 bg-[#000000] text-white relative overflow-hidden border-b border-white/[0.08]"
     >
       <div
         className="absolute inset-0 opacity-[0.06] pointer-events-none"
@@ -49,7 +49,7 @@ export const ApproachSection: React.FC<ApproachSectionProps> = ({ onOpenContact 
             </p>
 
             {/* Active Stage Crossfade Card */}
-            <div className="p-6 rounded-2xl bg-[#0E0E14] border border-gold-400/25 min-h-[190px]">
+            <div className="p-6 rounded-2xl bg-[#060608] border border-gold-400/25 min-h-[190px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeStage.step}
@@ -63,7 +63,7 @@ export const ApproachSection: React.FC<ApproachSectionProps> = ({ onOpenContact 
                     <span className="text-xs font-mono uppercase tracking-wider text-gold-300 font-semibold">
                       STAGE {activeStage.step} · {activeStage.title}
                     </span>
-                    <span className="text-[11px] font-mono text-gold-200 px-2.5 py-0.5 rounded-full bg-[#070709] border border-gold-400/25">
+                    <span className="text-[11px] font-mono text-gold-200 px-2.5 py-0.5 rounded-full bg-[#000000] border border-gold-400/25">
                       {activeStage.timeline}
                     </span>
                   </div>
@@ -74,7 +74,7 @@ export const ApproachSection: React.FC<ApproachSectionProps> = ({ onOpenContact 
                     {activeStage.points.map((pt, pIdx) => (
                       <span
                         key={pIdx}
-                        className="px-3 py-1 rounded-full bg-[#070709] border border-white/10 text-xs text-ink-200"
+                        className="px-3 py-1 rounded-full bg-[#000000] border border-white/10 text-xs text-ink-200"
                       >
                         {pt}
                       </span>
@@ -87,7 +87,7 @@ export const ApproachSection: React.FC<ApproachSectionProps> = ({ onOpenContact 
 
           {/* Right: Animated 2x2 Circular Growth Matrix (6 Cols) */}
           <div className="lg:col-span-6 relative">
-            <div className="relative p-5 sm:p-7 rounded-[28px] bg-[#0B0B0F] border border-gold-400/20 shadow-card">
+            <div className="relative p-5 sm:p-7 rounded-[28px] bg-[#030304] border border-gold-400/20 shadow-card">
               {/* Rotating Orbital Gold Ring */}
               <motion.div
                 animate={{ rotate: 360 }}
@@ -108,15 +108,15 @@ export const ApproachSection: React.FC<ApproachSectionProps> = ({ onOpenContact 
                       onClick={() => setActiveStageIdx(idx)}
                       className={`text-left p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between min-h-[150px] ${
                         isActive
-                          ? 'bg-gradient-to-br from-[#1C150C] to-[#111118] border-gold-400/70 shadow-gold-glow'
-                          : 'bg-[#101016] border-white/[0.08] hover:border-gold-400/35'
+                          ? 'bg-gradient-to-br from-[#120D06] to-[#08080A] border-gold-400/70 shadow-gold-glow'
+                          : 'bg-[#08080A] border-white/[0.08] hover:border-gold-400/35'
                       }`}
                     >
                       <div className="flex items-center justify-between w-full">
                         <div className={`w-9 h-9 rounded-full flex items-center justify-center border transition-colors ${
                           isActive
                             ? 'bg-gold-metallic text-obsidian-950 border-transparent'
-                            : 'bg-[#070709] text-gold-300 border-gold-400/25'
+                            : 'bg-[#000000] text-gold-300 border-gold-400/25'
                         }`}>
                           <Icon className="w-4 h-4" />
                         </div>
@@ -143,7 +143,7 @@ export const ApproachSection: React.FC<ApproachSectionProps> = ({ onOpenContact 
         </div>
 
         {/* Compact Audit Banner */}
-        <Reveal delay={0.1} className="mt-10 p-6 sm:p-7 rounded-2xl bg-gradient-to-r from-[#1A140C] via-[#121219] to-[#0E0E14] border border-gold-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
+        <Reveal delay={0.1} className="mt-10 p-6 sm:p-7 rounded-2xl bg-gradient-to-r from-[#110C06] via-[#0A0A0C] to-[#060608] border border-gold-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
           <div>
             <h3 className="text-base sm:text-lg font-semibold text-white">
               Want a complimentary audit of your Amazon, Flipkart, Meta, or Google accounts?

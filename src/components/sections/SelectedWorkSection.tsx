@@ -14,11 +14,11 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ onOpen
   return (
     <section
       id="work"
-      className="py-16 sm:py-24 bg-[#0B0B0F] border-b border-white/[0.08]"
+      className="py-16 sm:py-24 bg-[#030304] border-b border-white/[0.08]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="rounded-[28px] bg-[#070709] border border-gold-400/20 p-6 sm:p-10 lg:p-12 shadow-card">
+        <div className="rounded-[28px] bg-[#000000] border border-gold-400/20 p-6 sm:p-10 lg:p-12 shadow-card">
 
           {/* Header Bar */}
           <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-8 border-b border-white/10 text-left">
@@ -39,7 +39,7 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ onOpen
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={onOpenContact}
-              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#121218] border border-gold-400/35 text-gold-200 text-xs sm:text-sm font-medium hover:bg-gold-metallic hover:text-obsidian-950 hover:border-transparent transition-all w-fit"
+              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A0A0C] border border-gold-400/35 text-gold-200 text-xs sm:text-sm font-medium hover:bg-gold-metallic hover:text-obsidian-950 hover:border-transparent transition-all w-fit"
             >
               <span>Discuss a case study</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -56,7 +56,7 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ onOpen
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -3 }}
-                className="group rounded-2xl bg-[#0E0E14] border border-white/[0.08] hover:border-gold-400/45 p-6 sm:p-7 transition-colors duration-200 text-left"
+                className="group rounded-2xl bg-[#060608] border border-white/[0.08] hover:border-gold-400/45 p-6 sm:p-7 transition-colors duration-200 text-left"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
 
@@ -84,7 +84,7 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ onOpen
                         {project.scope.map((tag, tIdx) => (
                           <span
                             key={tIdx}
-                            className="px-2.5 py-1 rounded-full bg-[#070709] border border-white/10 text-[10px] font-mono uppercase tracking-wider text-ink-200"
+                            className="px-2.5 py-1 rounded-full bg-[#000000] border border-white/10 text-[10px] font-mono uppercase tracking-wider text-ink-200"
                           >
                             {tag}
                           </span>
@@ -104,7 +104,7 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ onOpen
 
                   {/* Right: Branded KPI Plate (5 Cols) */}
                   <div className="lg:col-span-5">
-                    <div className="relative rounded-2xl bg-gradient-to-br from-[#161620] via-[#101017] to-[#1D150B] border border-gold-400/25 group-hover:border-gold-400/50 p-6 sm:p-7 overflow-hidden flex flex-col justify-between min-h-[180px] transition-colors">
+                    <div className="relative rounded-2xl bg-gradient-to-br from-[#0D0D10] via-[#08080A] to-[#120D06] border border-gold-400/25 group-hover:border-gold-400/50 p-6 sm:p-7 overflow-hidden flex flex-col justify-between min-h-[180px] transition-colors">
                       <img
                         src={`${baseUrl}logo-emblem-new.png`}
                         alt=""

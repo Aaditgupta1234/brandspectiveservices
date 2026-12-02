@@ -36,17 +36,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
   return (
     <section
       id="hero"
-      className="relative pt-28 pb-10 sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16 overflow-hidden bg-[#070709] border-b border-white/[0.08]"
+      className="relative pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 overflow-hidden bg-[#000000] border-b border-white/[0.08]"
     >
-      {/* Subtle architectural grid + ambient champagne spotlight */}
-      <div className="absolute inset-0 editorial-grid-pattern opacity-60 pointer-events-none" />
+      {/* Subtle architectural grid + restrained champagne spotlight over pure black */}
+      <div className="absolute inset-0 editorial-grid-pattern opacity-35 pointer-events-none" />
       <motion.div
-        animate={{ opacity: [0.55, 0.85, 0.55], scale: [1, 1.04, 1] }}
+        animate={{ opacity: [0.4, 0.65, 0.4], scale: [1, 1.03, 1] }}
         transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-12 left-1/2 -translate-x-1/2 w-[860px] h-[480px] pointer-events-none"
+        className="absolute -top-12 left-1/2 -translate-x-1/2 w-[780px] h-[440px] pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 25%, rgba(217, 180, 130, 0.18), rgba(182, 139, 86, 0.04) 50%, transparent 72%)',
+            'radial-gradient(ellipse at 50% 25%, rgba(217, 180, 130, 0.12), rgba(182, 139, 86, 0.02) 50%, transparent 72%)',
         }}
       />
 
@@ -62,7 +62,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           <motion.div
             animate={{ y: [0, -5, 0] }}
             transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#0D0D13] border border-gold-400/40 flex items-center justify-center shadow-gold-glow"
+            className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#070708] border border-gold-400/40 flex items-center justify-center shadow-gold-glow"
           >
             <img
               src={`${baseUrl}logo-emblem-new.png`}
@@ -139,7 +139,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
             href="#work"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            className="group inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-4 rounded-full bg-[#111118] border border-white/15 text-ink-100 font-medium text-sm sm:text-base tracking-tight hover:bg-[#181822] hover:border-gold-400/50 transition-all duration-200 focus-ring"
+            className="group inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-4 rounded-full bg-[#08080A] border border-white/15 text-ink-100 font-medium text-sm sm:text-base tracking-tight hover:bg-[#101012] hover:border-gold-400/50 transition-all duration-200 focus-ring"
           >
             <span>See our work</span>
             <ArrowUpRight className="w-4 h-4 text-gold-400 group-hover:text-gold-200 transition-colors" />
