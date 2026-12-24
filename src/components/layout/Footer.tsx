@@ -26,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
           <div className="lg:col-span-5 space-y-4">
             <BrandLogo />
             <p className="text-sm text-ink-300 max-w-sm pt-2 leading-relaxed">
-              Performance marketing, marketplace scale, and bespoke digital experiences engineered for ambitious brands from Dehradun, Uttarakhand.
+              We Build Brands. We Create Growth. Helping businesses grow through strategic digital marketing, creative storytelling and result-oriented brand solutions.
             </p>
             <div className="flex items-center gap-2 text-xs font-mono text-ink-400 pt-2">
               <MapPin className="w-3.5 h-3.5 text-gold-400" />
@@ -42,12 +42,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                 Practices
               </div>
               <ul className="space-y-2 text-xs text-ink-300">
-                <li><a href="#services" className="hover:text-gold-200 transition-colors">Amazon Advertising</a></li>
-                <li><a href="#services" className="hover:text-gold-200 transition-colors">Flipkart PLA &amp; Media</a></li>
-                <li><a href="#services" className="hover:text-gold-200 transition-colors">Quick Commerce Sync</a></li>
-                <li><a href="#services" className="hover:text-gold-200 transition-colors">Google Ads &amp; PMax</a></li>
-                <li><a href="#services" className="hover:text-gold-200 transition-colors">Meta Paid Social</a></li>
-                <li><a href="#services" className="hover:text-gold-200 transition-colors">Custom Storefronts</a></li>
+                <li><a href="#services" className="hover:text-gold-200 transition-colors">Performance Marketing</a></li>
+                <li><a href="#quick-commerce" className="hover:text-gold-200 transition-colors">Quick Commerce</a></li>
+                <li><a href="#services" className="hover:text-gold-200 transition-colors">Meta &amp; Google Ads</a></li>
+                <li><a href="#services" className="hover:text-gold-200 transition-colors">Social Media &amp; Leads</a></li>
+                <li><a href="#services" className="hover:text-gold-200 transition-colors">Influencer Marketing</a></li>
+                <li><a href="#services" className="hover:text-gold-200 transition-colors">WhatsApp Marketing</a></li>
               </ul>
             </div>
 

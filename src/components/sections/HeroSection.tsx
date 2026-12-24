@@ -2,24 +2,27 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { BrandDivider } from '../brand/MotionPrimitives';
+import { brandConfig } from '../../data/brandConfig';
 
 interface HeroSectionProps {
   onOpenContact?: () => void;
 }
 
 const rotatingPhrases = [
-  'lasting impact.',
-  'marketplace scale.',
-  'compounding ROI.',
+  'We Create Growth.',
+  'We Drive Leads.',
+  'We Scale Brands.',
 ];
 
 const channelTicker = [
-  'Amazon Sponsored Ads & DSP',
-  'Flipkart PLA & Brand Days',
-  'Blinkit · Zepto · Instamart',
-  'Meta Paid Social & Reels',
-  'Google Search & PMax',
-  'Sub-Second Shopify Storefronts',
+  'Performance Marketing',
+  'Blinkit · Zepto · Swiggy Instamart',
+  'Meta Ads Management',
+  'Google Ads Management',
+  'Social Media Management',
+  'Lead Generation',
+  'Influencer Marketing',
+  'WhatsApp Marketing',
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
@@ -73,14 +76,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           </motion.div>
         </motion.div>
 
-        {/* Brand Signature Divider echoing the logo */}
+        {/* Brand Signature Divider */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
           className="mb-5"
         >
-          <BrandDivider label="PERFORMANCE MARKETING AGENCY" />
+          <BrandDivider label="BRANDSPECTIVE · PERFORMANCE MARKETING AGENCY" />
         </motion.div>
 
         {/* Bold Kinetic Headline */}
@@ -88,10 +91,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="text-4xl sm:text-6xl lg:text-[68px] font-semibold text-white tracking-[-0.03em] leading-[1.06]"
+          className="text-4xl sm:text-6xl lg:text-[68px] font-semibold text-white tracking-[-0.03em] leading-[1.08]"
         >
-          Not hype. Just{' '}
-          <span className="inline-block min-w-[260px] sm:min-w-[420px]">
+          We Build Brands.{' '}
+          <span className="block mt-1">
             <AnimatePresence mode="wait">
               <motion.span
                 key={rotatingPhrases[phraseIdx]}
@@ -107,14 +110,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           </span>
         </motion.h1>
 
-        {/* Concise 1-Sentence Punchy Subheadline */}
+        {/* Subheadline from brand copy */}
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.28 }}
           className="mt-5 text-base sm:text-xl text-ink-200 max-w-2xl mx-auto leading-relaxed"
         >
-          Paid media, marketplace scale, and sub-second storefronts — built in Dehradun for ambitious Indian brands.
+          {brandConfig.subTagline}
         </motion.p>
 
         {/* Pill CTA Group */}
@@ -131,17 +134,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
             onClick={onOpenContact}
             className="group inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-4 rounded-full bg-gold-metallic text-obsidian-950 font-semibold text-sm sm:text-base tracking-tight transition-all duration-200 shadow-gold-glow focus-ring"
           >
-            <span>Talk to us.</span>
+            <span>Let&apos;s Grow Together</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
           </motion.button>
 
           <motion.a
-            href="#work"
+            href="#services"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             className="group inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-4 rounded-full bg-[#08080A] border border-white/15 text-ink-100 font-medium text-sm sm:text-base tracking-tight hover:bg-[#101012] hover:border-gold-400/50 transition-all duration-200 focus-ring"
           >
-            <span>See our work</span>
+            <span>Explore Services</span>
             <ArrowUpRight className="w-4 h-4 text-gold-400 group-hover:text-gold-200 transition-colors" />
           </motion.a>
         </motion.div>

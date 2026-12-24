@@ -8,16 +8,7 @@ interface EnquiryModalProps {
   defaultService?: string;
 }
 
-const serviceOptions = [
-  "Amazon Advertising & Management",
-  "Flipkart Advertising & PLA",
-  "Quick Commerce (Blinkit / Zepto / Instamart)",
-  "Google Ads & Performance Max",
-  "Meta Ads (Instagram & Facebook)",
-  "Social Media Strategy",
-  "Performance Influencer Marketing",
-  "Custom E-Commerce Storefront",
-];
+const serviceOptions = brandConfig.services.map((s) => s.title);
 
 export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   isOpen,

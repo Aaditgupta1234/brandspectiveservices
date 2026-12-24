@@ -1,30 +1,29 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { brandConfig, ServiceItem } from '../../data/brandConfig';
+import { brandConfig, ServiceCategory } from '../../data/brandConfig';
 
 interface ServicesSectionProps {
   onSelectService?: (serviceTitle?: string) => void;
 }
 
-type CategoryFilter = 'All' | 'Marketplace & Commerce' | 'Performance & Brand' | 'Digital Experience';
+type CategoryFilter = 'All' | ServiceCategory;
 
 const filterOptions: CategoryFilter[] = [
   'All',
-  'Marketplace & Commerce',
-  'Performance & Brand',
-  'Digital Experience',
+  'Paid & Performance',
+  'Quick Commerce',
+  'Brand & Retention',
 ];
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectService }) => {
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>('All');
   const baseUrl = import.meta.env.BASE_URL;
 
-  const allServices: ServiceItem[] = brandConfig.serviceGroups.flatMap((g) => g.services);
   const visibleServices =
     activeFilter === 'All'
-      ? allServices
-      : allServices.filter((s) => s.category === activeFilter);
+      ? brandConfig.services
+      : brandConfig.services.filter((s) => s.category === activeFilter);
 
   return (
     <section
@@ -35,24 +34,24 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-          {/* Left Sticky Column (sticks smoothly now that ancestors use overflow-x-clip) */}
+          {/* Left Sticky Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 text-left space-y-5">
             <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">
-              What We Do
+              Our Services
             </div>
 
             <h2 className="text-3xl sm:text-5xl font-semibold text-white tracking-[-0.025em] leading-[1.08]">
-              Performance agency that&apos;s{' '}
+              Core services built for{' '}
               <span className="font-editorial-italic font-normal text-gold-gradient block pt-1">
-                master of ROI.
+                measurable growth.
               </span>
             </h2>
 
             <p className="text-sm sm:text-base text-ink-300 leading-relaxed max-w-md">
-              Marketplaces, paid media, and sub-second storefronts — engineered as one revenue engine.
+              From ROI-driven Meta &amp; Google ads to Quick Commerce, creators, and WhatsApp retention — every lever under one roof.
             </p>
 
-            {/* Interactive Category Filter Pills with layoutId spring */}
+            {/* Interactive Category Filter Pills */}
             <div className="flex flex-wrap gap-2 pt-1">
               {filterOptions.map((option) => {
                 const isActive = activeFilter === option;
@@ -93,7 +92,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               </motion.button>
             </div>
 
-            {/* Branded Visual Anchor Card inside Sticky Sidebar to keep left side visually rich */}
+            {/* Branded Visual Anchor Card inside Sticky Sidebar */}
             <div className="hidden lg:block pt-3">
               <div className="relative rounded-2xl bg-gradient-to-br from-[#0B0B0D] via-[#060608] to-[#110C06] border border-gold-400/25 p-5 overflow-hidden">
                 <img
@@ -103,13 +102,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   className="absolute -bottom-3 -right-2 w-24 h-auto opacity-[0.12] pointer-events-none select-none"
                 />
                 <div className="text-[10px] font-mono uppercase tracking-widest text-gold-400">
-                  BRANDSPECTIVE EDGE
+                  BRANDSPECTIVE SERVICES
                 </div>
                 <div className="text-sm font-semibold text-white mt-1.5">
-                  {visibleServices.length} Active Growth {visibleServices.length === 1 ? 'Capability' : 'Capabilities'}
+                  {visibleServices.length} Core Growth {visibleServices.length === 1 ? 'Service' : 'Services'}
                 </div>
                 <p className="text-xs text-ink-300 mt-1 max-w-[260px]">
-                  Every channel operates under one senior strategist tied to net contribution margin.
+                  Customized strategy, quality leads, and transparent execution built around your ROI.
                 </p>
               </div>
             </div>
@@ -149,7 +148,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                       {service.description}
                     </p>
 
-                    {/* Deliverable Chips */}
                     <div className="pt-4 flex flex-wrap gap-1.5">
                       {service.deliverables.map((item) => (
                         <span

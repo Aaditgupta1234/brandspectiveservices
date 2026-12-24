@@ -4,6 +4,7 @@ import { ScrollProgressBar } from './components/brand/MotionPrimitives';
 import { HeroSection } from './components/sections/HeroSection';
 import { PlatformsSection } from './components/sections/PlatformsSection';
 import { ServicesSection } from './components/sections/ServicesSection';
+import { QuickCommerceSection } from './components/sections/QuickCommerceSection';
 import { SelectedWorkSection } from './components/sections/SelectedWorkSection';
 import { ApproachSection } from './components/sections/ApproachSection';
 import { ShowOffSection } from './components/sections/ShowOffSection';
@@ -40,38 +41,41 @@ export const App: React.FC = () => {
         {/* 03. Channel Mastery Cards */}
         <PlatformsSection />
 
-        {/* 04. Sticky Split Service Architecture */}
+        {/* 04. Sticky Split Core Services Architecture */}
         <ServicesSection onSelectService={(s) => handleOpenContact(s)} />
 
-        {/* 05. Selected Work Showcase Deck */}
+        {/* 05. Dedicated Quick Commerce Section */}
+        <QuickCommerceSection onSelectService={(s) => handleOpenContact(s)} />
+
+        {/* 06. Selected Work Showcase Deck */}
         <SelectedWorkSection onOpenContact={() => handleOpenContact()} />
 
-        {/* 06. Interactive Growth Loop */}
+        {/* 07. Interactive Growth Loop */}
         <ApproachSection onOpenContact={() => handleOpenContact()} />
 
-        {/* 07. Show-Off Section (Animated Count-Up Proof) */}
+        {/* 08. Show-Off Section (Animated Count-Up Proof) */}
         <ShowOffSection onOpenContact={() => handleOpenContact()} />
 
-        {/* 08. Operating Philosophy */}
+        {/* 09. Why Choose Us (6 Pillars) */}
         <WhyUsSection />
 
-        {/* 09. Brandspective Who? */}
+        {/* 10. About Us */}
         <AboutSection onOpenContact={() => handleOpenContact()} />
 
-        {/* 10. Client Perspectives */}
+        {/* 11. Client Perspectives */}
         <TestimonialsSection onOpenContact={() => handleOpenContact()} />
 
-        {/* 11. Frequently Asked Questions */}
+        {/* 12. Frequently Asked Questions */}
         <FaqSection />
 
-        {/* 12. Bold Branded Pre-Footer CTA */}
+        {/* 13. Bold Branded Pre-Footer CTA */}
         <PreFooterCtaSection onOpenContact={() => handleOpenContact()} />
 
-        {/* 13. Contact & Growth Inquiry */}
+        {/* 14. Contact & Growth Inquiry */}
         <ContactSection />
       </main>
 
-      {/* 14. Structured Footer */}
+      {/* 15. Structured Footer */}
       <Footer onOpenContact={() => handleOpenContact()} />
 
       {/* Direct Quick-Inquiry Modal */}

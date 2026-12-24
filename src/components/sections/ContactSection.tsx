@@ -7,7 +7,7 @@ export const ContactSection: React.FC = () => {
     name: '',
     email: '',
     brand: '',
-    service: 'Marketplace Growth (Amazon / Flipkart)',
+    service: 'Performance Marketing (Meta & Google)',
     monthlySpend: '₹1L – ₹5L per month',
     message: ''
   });
@@ -31,7 +31,7 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-28 bg-[#030304] border-b border-white/[0.08] relative"
+      className="py-20 sm:py-28 bg-[#000000] border-b border-white/[0.08] relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -50,7 +50,7 @@ export const ContactSection: React.FC = () => {
                 </span>
               </h2>
               <p className="text-sm sm:text-base text-ink-300 pt-1 leading-relaxed">
-                Scaling Amazon, Flipkart, Quick Commerce, Meta, Google, or a custom Shopify storefront? Let&apos;s talk.
+                Ready to grow across Meta, Google, Blinkit, Zepto, Instamart, Influencers, or WhatsApp? Let&apos;s talk.
               </p>
             </div>
 
@@ -214,12 +214,12 @@ export const ContactSection: React.FC = () => {
                         onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                         className="w-full px-4 py-3 rounded-lg border border-white/10 bg-[#000000] text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-400 transition-colors"
                       >
-                        <option value="Marketplace Growth (Amazon / Flipkart)">Marketplace Growth (Amazon / Flipkart)</option>
-                        <option value="Quick Commerce Scaling (Blinkit, Zepto, Instamart)">Quick Commerce Scaling (Blinkit, Zepto, Instamart)</option>
-                        <option value="Google Ads & Performance Max">Google Ads &amp; Performance Max</option>
-                        <option value="Meta Ads (Instagram & Facebook)">Meta Ads (Instagram &amp; Facebook)</option>
-                        <option value="E-Commerce Custom Website">E-Commerce Custom Website</option>
-                        <option value="Full-Funnel Commerce Strategy">Full-Funnel Commerce Strategy</option>
+                        <option value="Performance Marketing (Meta & Google)">Performance Marketing (Meta &amp; Google)</option>
+                        <option value="Quick Commerce Marketing (Blinkit, Zepto, Instamart)">Quick Commerce Marketing (Blinkit, Zepto, Instamart)</option>
+                        <option value="Meta Ads Management">Meta Ads Management</option>
+                        <option value="Google Ads Management">Google Ads Management</option>
+                        <option value="Social Media & Lead Generation">Social Media &amp; Lead Generation</option>
+                        <option value="Influencer & WhatsApp Marketing">Influencer &amp; WhatsApp Marketing</option>
                       </select>
                     </div>
                   </div>

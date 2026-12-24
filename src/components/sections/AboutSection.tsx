@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, ArrowRight } from 'lucide-react';
 import { Reveal } from '../brand/MotionPrimitives';
+import { brandConfig } from '../../data/brandConfig';
 
 interface AboutSectionProps {
   onOpenContact?: () => void;
@@ -13,43 +14,44 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
   return (
     <section
       id="about"
-      className="py-16 sm:py-24 bg-[#030304] border-b border-white/[0.08]"
+      className="py-16 sm:py-24 bg-[#000000] border-b border-white/[0.08]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch text-left">
 
           {/* Left Identity Block (7 cols) */}
-          <Reveal className="lg:col-span-7 rounded-[24px] bg-[#000000] border border-white/[0.08] p-7 sm:p-10 flex flex-col justify-between space-y-6">
+          <Reveal className="lg:col-span-7 rounded-[24px] bg-[#060608] border border-white/[0.08] p-7 sm:p-10 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">
-                Brandspective Who?
+                About Us
               </div>
 
               <h2 className="text-3xl sm:text-5xl font-semibold text-white tracking-[-0.025em] leading-[1.08]">
-                Grounded in Dehradun.{' '}
+                We Build Brands.{' '}
                 <span className="font-editorial-italic font-normal text-gold-gradient block sm:inline">
-                  Scaling pan-India.
+                  We Create Growth.
                 </span>
               </h2>
 
-              <p className="text-sm sm:text-base text-ink-200 leading-relaxed max-w-xl">
-                Beauty with P&amp;L brains. We cap our client roster so senior growth operators manage every rupee across Amazon, Flipkart, Quick Commerce, Meta, Google, and Shopify.
-              </p>
+              <div className="space-y-3 text-sm sm:text-base text-ink-200 leading-relaxed max-w-xl">
+                <p>{brandConfig.aboutLead}</p>
+                <p className="text-ink-300">{brandConfig.aboutSecondary}</p>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <motion.div whileHover={{ y: -3 }} className="p-4 rounded-xl bg-[#060608] border border-white/10 hover:border-gold-400/35 transition-colors">
-                <div className="text-xs font-semibold text-gold-300">Long-Haul Partners</div>
-                <p className="text-xs text-ink-300 mt-1">Margin-first scale.</p>
+              <motion.div whileHover={{ y: -3 }} className="p-4 rounded-xl bg-[#000000] border border-white/10 hover:border-gold-400/35 transition-colors">
+                <div className="text-xs font-semibold text-gold-300">Strategic Marketing</div>
+                <p className="text-xs text-ink-300 mt-1">Customized brand growth.</p>
               </motion.div>
-              <motion.div whileHover={{ y: -3 }} className="p-4 rounded-xl bg-[#060608] border border-white/10 hover:border-gold-400/35 transition-colors">
-                <div className="text-xs font-semibold text-gold-300">An Open Book</div>
-                <p className="text-xs text-ink-300 mt-1">Honest weekly numbers.</p>
+              <motion.div whileHover={{ y: -3 }} className="p-4 rounded-xl bg-[#000000] border border-white/10 hover:border-gold-400/35 transition-colors">
+                <div className="text-xs font-semibold text-gold-300">Creative Storytelling</div>
+                <p className="text-xs text-ink-300 mt-1">Distinctive positioning.</p>
               </motion.div>
-              <motion.div whileHover={{ y: -3 }} className="p-4 rounded-xl bg-[#060608] border border-white/10 hover:border-gold-400/35 transition-colors">
-                <div className="text-xs font-semibold text-gold-300">Zero Handoffs</div>
-                <p className="text-xs text-ink-300 mt-1">Direct senior access.</p>
+              <motion.div whileHover={{ y: -3 }} className="p-4 rounded-xl bg-[#000000] border border-white/10 hover:border-gold-400/35 transition-colors">
+                <div className="text-xs font-semibold text-gold-300">Measurable Growth</div>
+                <p className="text-xs text-ink-300 mt-1">Quality leads &amp; ROI.</p>
               </motion.div>
             </div>
 
@@ -61,7 +63,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
                 onClick={onOpenContact}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-metallic text-obsidian-950 font-semibold text-sm transition-all shadow-gold-glow focus-ring"
               >
-                <span>Start a Conversation</span>
+                <span>Let&apos;s Grow Together</span>
                 <ArrowRight className="w-4 h-4" />
               </motion.button>
             </div>
@@ -104,20 +106,20 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
             <div className="relative space-y-2.5 text-sm">
               <div className="flex justify-between items-center py-2 border-b border-white/[0.08]">
                 <span className="text-ink-400">Focus</span>
-                <span className="font-semibold text-white">Performance &amp; Marketplaces</span>
+                <span className="font-semibold text-white">Performance &amp; Quick Commerce</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-white/[0.08]">
                 <span className="text-ink-400">Coverage</span>
                 <span className="font-semibold text-white">Pan-India &amp; Global</span>
               </div>
               <div className="flex justify-between items-center py-2">
-                <span className="text-ink-400">Roster</span>
-                <span className="font-semibold text-gold-300">Selective (Capped)</span>
+                <span className="text-ink-400">Approach</span>
+                <span className="font-semibold text-gold-300">Creativity + Strategy + ROI</span>
               </div>
             </div>
 
             <div className="relative p-4 rounded-xl bg-gold-950/40 border border-gold-400/25 text-xs text-ink-200 leading-relaxed font-editorial italic">
-              &ldquo;High-performance growth demands uninterrupted focus and rapid iteration.&rdquo;
+              &ldquo;We combine creativity, strategy and digital expertise to turn business goals into measurable growth.&rdquo;
             </div>
           </Reveal>
 

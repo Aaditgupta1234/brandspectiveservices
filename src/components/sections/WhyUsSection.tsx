@@ -1,32 +1,32 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { brandConfig } from '../../data/brandConfig';
-import { ShieldCheck, Scale, BarChart2, Target } from 'lucide-react';
+import { Sliders, Sparkles, Crosshair, Filter, MessageSquare, Rocket } from 'lucide-react';
 import { Reveal } from '../brand/MotionPrimitives';
 
 export const WhyUsSection: React.FC = () => {
-  const iconList = [Scale, ShieldCheck, BarChart2, Target];
+  const iconList = [Sliders, Sparkles, Crosshair, Filter, MessageSquare, Rocket];
 
   return (
     <section
       id="why-us"
-      className="py-16 sm:py-24 bg-[#000000] border-b border-white/[0.08]"
+      className="py-16 sm:py-24 bg-[#030304] border-b border-white/[0.08]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <Reveal className="max-w-2xl text-left space-y-2">
           <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">
-            Operating Philosophy
+            Why Choose Us?
           </div>
           <h2 className="text-3xl sm:text-5xl font-semibold text-white tracking-[-0.025em] leading-[1.1]">
-            Four rules we{' '}
+            Six pillars built for{' '}
             <span className="font-editorial-italic font-normal text-gold-gradient">
-              never compromise.
+              quality leads &amp; scale.
             </span>
           </h2>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-left">
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-left">
           {brandConfig.principles.map((principle, idx) => {
             const Icon = iconList[idx % iconList.length];
             return (
@@ -35,9 +35,9 @@ export const WhyUsSection: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.07 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
                 whileHover={{ y: -4 }}
-                className="group p-6 rounded-2xl bg-[#060608] border border-white/[0.08] hover:border-gold-400/45 transition-colors duration-200 flex flex-col justify-between shadow-subtle"
+                className="group p-6 rounded-2xl bg-[#070708] border border-white/[0.08] hover:border-gold-400/45 transition-colors duration-200 flex flex-col justify-between shadow-subtle"
               >
                 <div>
                   <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">

@@ -14,11 +14,11 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ onOpen
   return (
     <section
       id="work"
-      className="py-16 sm:py-24 bg-[#030304] border-b border-white/[0.08]"
+      className="py-16 sm:py-24 bg-[#000000] border-b border-white/[0.08]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="rounded-[28px] bg-[#000000] border border-gold-400/20 p-6 sm:p-10 lg:p-12 shadow-card">
+        <div className="rounded-[28px] bg-[#040406] border border-gold-400/20 p-6 sm:p-10 lg:p-12 shadow-card">
 
           {/* Header Bar */}
           <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-8 border-b border-white/10 text-left">

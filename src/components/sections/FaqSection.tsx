@@ -14,7 +14,7 @@ export const FaqSection: React.FC = () => {
   return (
     <section
       id="faq"
-      className="py-16 sm:py-24 bg-[#030304] border-b border-white/[0.08]"
+      className="py-16 sm:py-24 bg-[#000000] border-b border-white/[0.08]"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
