@@ -16,7 +16,7 @@ export const ApproachSection: React.FC<ApproachSectionProps> = ({ onOpenContact 
   return (
     <section
       id="approach"
-      className="py-16 sm:py-24 bg-[#030304] text-white relative overflow-hidden border-b border-white/[0.08]"
+      className="py-16 sm:py-24 bg-[#000000] text-white relative overflow-hidden border-b border-white/[0.08]"
     >
       <div
         className="absolute inset-0 opacity-[0.06] pointer-events-none"

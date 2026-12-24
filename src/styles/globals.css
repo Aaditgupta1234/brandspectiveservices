@@ -5,14 +5,9 @@
 @layer base {
   :root {
     --bg-canvas: #000000;
-    --bg-surface: #060608;
-    --text-primary: #F5F5F7;
-    --text-secondary: #A9A9B6;
-    --accent-gold: #D9B482;
-    --accent-gold-light: #EED7AD;
-    --accent-gold-dark: #B68B56;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-gold: rgba(217, 180, 130, 0.22);
+    --bg-cream: #FAF4EB;
+    --text-primary: #FFFFFF;
+    --accent-gold: #D6AE72;
   }
 
   html {
@@ -32,7 +27,6 @@
   }
 }
 
-/* Expressive editorial serif typography */
 .font-editorial {
   font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
 }
@@ -43,9 +37,9 @@
   font-weight: 400;
 }
 
-/* Brushed Champagne Gold Metallic Utilities matching the new logo */
+/* Brushed Champagne Gold Metallic Utilities */
 .text-gold-gradient {
-  background: linear-gradient(120deg, #FAF0DF 0%, #E7CA9E 32%, #D9B482 55%, #FAF0DF 75%, #B68B56 100%);
+  background: linear-gradient(120deg, #FAF0DF 0%, #F0D9B5 32%, #D6AE72 58%, #FAF0DF 78%, #A97B3F 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -63,31 +57,26 @@
 }
 
 .bg-gold-metallic {
-  background: linear-gradient(135deg, #EED7AD 0%, #D9B482 50%, #B68B56 100%);
+  background: linear-gradient(135deg, #F0D9B5 0%, #D6AE72 52%, #B58749 100%);
 }
 
 .bg-gold-metallic:hover {
-  background: linear-gradient(135deg, #FAF0DF 0%, #E7CA9E 48%, #C89B62 100%);
+  background: linear-gradient(135deg, #FAF0DF 0%, #E5C38E 48%, #C49556 100%);
 }
 
-.gold-hairline-h {
-  height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(217, 180, 130, 0.45) 50%, transparent 100%);
+/* Subtle curved gold lines backdrop on dark sections */
+.gold-wave-bg {
+  background-image:
+    radial-gradient(ellipse 90% 55% at 100% 10%, rgba(214, 174, 114, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 0% 90%, rgba(214, 174, 114, 0.08), transparent 60%);
 }
 
-/* Subtle architectural grid pattern for obsidian surfaces */
+/* Subtle architectural grid pattern */
 .editorial-grid-pattern {
   background-size: 36px 36px;
   background-image:
-    linear-gradient(to right, rgba(217, 180, 130, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(217, 180, 130, 0.045) 1px, transparent 1px);
-}
-
-.editorial-grid-dark {
-  background-size: 32px 32px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(214, 174, 114, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 174, 114, 0.04) 1px, transparent 1px);
 }
 
 /* Restrained edge gradient mask for marquee */
@@ -96,14 +85,13 @@
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
-/* Accessible focus ring */
 .focus-ring:focus {
   outline: none;
 }
 .focus-ring:focus-visible {
   outline: 2px solid transparent;
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px #000000, 0 0 0 4px #D9B482;
+  box-shadow: 0 0 0 2px #000000, 0 0 0 4px #D6AE72;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -41,16 +41,16 @@ export const ContactSection: React.FC = () => {
           <div className="lg:col-span-5 text-left space-y-8">
             <div className="space-y-3">
               <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">
-                Initiate a Conversation
+                Let&apos;s Grow Together
               </div>
               <h2 className="text-3xl sm:text-5xl font-semibold text-white tracking-[-0.025em] leading-[1.12]">
-                Let&apos;s make your next{' '}
+                Ready to Grow{' '}
                 <span className="font-editorial-italic font-normal text-gold-gradient block sm:inline">
-                  move count.
+                  Your Brand?
                 </span>
               </h2>
               <p className="text-sm sm:text-base text-ink-300 pt-1 leading-relaxed">
-                Ready to grow across Meta, Google, Blinkit, Zepto, Instamart, Influencers, or WhatsApp? Let&apos;s talk.
+                Let&apos;s turn your business vision into a powerful digital presence across Meta, Google, Blinkit, Zepto, Instamart, Influencers, and WhatsApp.
               </p>
             </div>
 

@@ -1,70 +1,92 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { brandConfig } from '../../data/brandConfig';
-import { Sliders, Sparkles, Crosshair, Filter, MessageSquare, Rocket } from 'lucide-react';
+import { Sliders, Sparkles, Crosshair, Filter, MessageSquare, Rocket, ArrowRight } from 'lucide-react';
 import { Reveal } from '../brand/MotionPrimitives';
 
-export const WhyUsSection: React.FC = () => {
+interface WhyUsSectionProps {
+  onOpenContact?: () => void;
+}
+
+export const WhyUsSection: React.FC<WhyUsSectionProps> = ({ onOpenContact }) => {
   const iconList = [Sliders, Sparkles, Crosshair, Filter, MessageSquare, Rocket];
 
   return (
     <section
       id="why-us"
-      className="py-16 sm:py-24 bg-[#030304] border-b border-white/[0.08]"
+      className="py-16 sm:py-24 bg-[#000000] gold-wave-bg border-b border-white/[0.08] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <Reveal className="max-w-2xl text-left space-y-2">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">
-            Why Choose Us?
+        {/* Top Row: Left Headline + Right Script Signature (matching mockup) */}
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-12 border-b border-gold-400/20 text-left">
+          <div className="lg:col-span-5 space-y-2">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-white tracking-tight leading-[1.12]">
+              Why Choose{' '}
+              <span className="text-gold-gradient block">Brandspective?</span>
+            </h2>
+            <p className="text-sm text-ink-300 max-w-sm">
+              Your growth partner for performance, quick commerce, and lasting brand presence.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-semibold text-white tracking-[-0.025em] leading-[1.1]">
-            Six pillars built for{' '}
-            <span className="font-editorial-italic font-normal text-gold-gradient">
-              quality leads &amp; scale.
-            </span>
-          </h2>
+
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-y-6 gap-x-4 lg:divide-x lg:divide-gold-400/20">
+            {brandConfig.principles.map((item, idx) => {
+              const Icon = iconList[idx % iconList.length];
+              return (
+                <motion.div
+                  key={item.number}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
+                  className="flex flex-col items-center text-center px-3 space-y-2.5 group"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#0A0A0C] border border-gold-400/35 flex items-center justify-center text-gold-300 group-hover:bg-gold-metallic group-hover:text-obsidian-950 transition-all">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="text-xs sm:text-sm font-medium text-white leading-snug">
+                    {item.title}
+                  </div>
+                  <div className="text-[11px] text-ink-400 leading-snug">
+                    {item.practicalApplication}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-left">
-          {brandConfig.principles.map((principle, idx) => {
-            const Icon = iconList[idx % iconList.length];
-            return (
-              <motion.div
-                key={principle.number}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
-                whileHover={{ y: -4 }}
-                className="group p-6 rounded-2xl bg-[#070708] border border-white/[0.08] hover:border-gold-400/45 transition-colors duration-200 flex flex-col justify-between shadow-subtle"
-              >
-                <div>
-                  <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
-                    <span className="font-editorial text-3xl font-normal text-gold-gradient">
-                      {principle.number}.
-                    </span>
-                    <div className="w-9 h-9 rounded-full bg-[#000000] border border-gold-400/25 flex items-center justify-center text-gold-300 group-hover:bg-gold-metallic group-hover:text-obsidian-950 transition-all">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                  </div>
+        {/* Bottom Floating Warm Cream Pill CTA Banner (matching mockup) */}
+        <Reveal delay={0.1} className="mt-12 flex justify-center">
+          <div className="w-full max-w-4xl rounded-3xl sm:rounded-full bg-cream-100 text-espresso-950 px-6 sm:px-8 py-4 sm:py-3.5 border border-gold-300/60 shadow-lifted flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3 text-center sm:text-left">
+              <div className="w-9 h-9 rounded-full bg-espresso-950 text-gold-300 flex items-center justify-center shrink-0">
+                <Rocket className="w-4 h-4" />
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                <span className="text-sm sm:text-base font-bold text-espresso-950">
+                  {brandConfig.cta.headline}
+                </span>
+                <span className="hidden sm:inline text-gold-600">|</span>
+                <span className="text-xs sm:text-sm text-espresso-700">
+                  {brandConfig.cta.subtext}
+                </span>
+              </div>
+            </div>
 
-                  <h3 className="text-lg font-semibold text-white pt-4 group-hover:text-gold-200 transition-colors">
-                    {principle.title}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-ink-300 leading-relaxed pt-2">
-                    {principle.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-white/[0.08] text-[11px] font-mono text-gold-300/90">
-                  {principle.practicalApplication}
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={onOpenContact}
+              className="shrink-0 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gold-metallic text-obsidian-950 font-semibold text-xs sm:text-sm shadow-gold-glow focus-ring"
+            >
+              <span>{brandConfig.cta.buttonText}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </motion.button>
+          </div>
+        </Reveal>
 
       </div>
     </section>
