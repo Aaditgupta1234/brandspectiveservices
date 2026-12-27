@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/layout/Navbar';
 import { ScrollProgressBar } from './components/brand/MotionPrimitives';
 import { HeroSection } from './components/sections/HeroSection';
@@ -23,7 +24,8 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip bg-[#000000] text-ink-50 flex flex-col font-sans selection:bg-gold-400/25 selection:text-gold-100 antialiased">
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip bg-[#000000] text-ink-50 flex flex-col font-sans selection:bg-gold-400/25 selection:text-gold-100 antialiased">
       <ScrollProgressBar />
 
       {/* 01. Clean Open Header Bar */}
@@ -67,7 +69,8 @@ export const App: React.FC = () => {
         onClose={() => setIsEnquiryOpen(false)}
         defaultService={selectedService}
       />
-    </div>
+      </div>
+    </MotionConfig>
   );
 };
 

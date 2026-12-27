@@ -20,6 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState('#hero');
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
 
   return (
     <motion.header
-      initial={{ y: -16, opacity: 0 }}
+      initial={{ y: -18, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
@@ -66,28 +67,32 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
           <BrandLogo variant="light" />
         </a>
 
-        {/* Clean Open Inline Links (Center — matching mockup) */}
+        {/* Clean Open Inline Links with Sliding Gold Indicator */}
         <nav
           aria-label="Main Navigation"
+          onMouseLeave={() => setHoveredHref(null)}
           className="hidden lg:flex items-center gap-7"
         >
           {navLinks.map((item) => {
-            const isActive = activeHref === item.href;
+            const isHighlighted = hoveredHref ? hoveredHref === item.href : activeHref === item.href;
             return (
               <a
                 key={item.label}
                 href={item.href}
+                onMouseEnter={() => setHoveredHref(item.href)}
                 onClick={() => handleNavClick(item.href)}
                 className={`text-[13.5px] font-medium py-1.5 relative transition-colors duration-150 ${
-                  isActive ? 'text-gold-200' : 'text-ink-200 hover:text-gold-200'
+                  isHighlighted ? 'text-gold-200' : 'text-ink-200 hover:text-gold-200'
                 }`}
               >
                 {item.label}
-                <span
-                  className={`absolute bottom-0 left-0 right-0 h-[1.5px] bg-gold-400 transition-transform duration-200 origin-left ${
-                    isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                  }`}
-                />
+                {isHighlighted && (
+                  <motion.span
+                    layoutId="navGoldUnderline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gold-400"
+                  />
+                )}
               </a>
             );
           })}
@@ -97,10 +102,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
         <div className="hidden sm:flex items-center gap-3 shrink-0">
           <motion.button
             type="button"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
             onClick={onOpenContact}
-            className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gold-metallic text-obsidian-950 font-semibold text-xs sm:text-sm tracking-tight transition-all duration-200 focus-ring shadow-gold-glow"
+            className="btn-sheen group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gold-metallic text-obsidian-950 font-semibold text-xs sm:text-sm tracking-tight transition-all duration-200 focus-ring shadow-gold-glow"
           >
             <span>Let&apos;s Grow Together</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -150,7 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                 setIsMobileMenuOpen(false);
                 onOpenContact?.();
               }}
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-gold-metallic text-obsidian-950 font-semibold text-sm transition-all shadow-gold-glow"
+              className="btn-sheen w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-gold-metallic text-obsidian-950 font-semibold text-sm transition-all shadow-gold-glow"
             >
               <span>Let&apos;s Grow Together</span>
               <ArrowRight className="w-4 h-4" />

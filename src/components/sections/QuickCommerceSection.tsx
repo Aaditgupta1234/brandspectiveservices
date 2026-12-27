@@ -44,14 +44,19 @@ export const QuickCommerceSection: React.FC<QuickCommerceSectionProps> = ({ onSe
             {quickCommerce.platforms.map((platform, idx) => (
               <motion.div
                 key={platform.name}
-                initial={{ opacity: 0, x: 16 }}
+                initial={{ opacity: 0, x: 18 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: idx * 0.07 }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                whileHover={{ x: 4 }}
                 className="flex items-center justify-between px-4 py-3 rounded-xl bg-espresso-950 border border-gold-400/35 shadow-subtle"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="w-2 h-2 rounded-full bg-gold-300 shadow-[0_0_8px_rgba(240,217,181,0.85)]" />
+                  <motion.span
+                    animate={{ scale: [1, 1.45, 1], opacity: [0.7, 1, 0.7] }}
+                    transition={{ duration: 2, repeat: Infinity, delay: idx * 0.35 }}
+                    className="w-2 h-2 rounded-full bg-gold-300 shadow-[0_0_8px_rgba(240,217,181,0.85)]"
+                  />
                   <span className="text-sm font-semibold text-white">{platform.name}</span>
                 </div>
                 <span className="text-[11px] font-mono text-gold-300 hidden sm:inline">
@@ -105,10 +110,10 @@ export const QuickCommerceSection: React.FC<QuickCommerceSectionProps> = ({ onSe
 
           <motion.button
             type="button"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
             onClick={() => onSelectService?.('Quick Commerce Marketing')}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-espresso-950 text-gold-200 hover:bg-gold-metallic hover:text-obsidian-950 font-semibold text-xs sm:text-sm transition-all shadow-subtle w-fit focus-ring"
+            className="btn-sheen inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-espresso-950 text-gold-200 hover:bg-gold-metallic hover:text-obsidian-950 font-semibold text-xs sm:text-sm transition-all shadow-subtle w-fit focus-ring"
           >
             <span>Scale on Quick Commerce</span>
             <ArrowRight className="w-4 h-4" />

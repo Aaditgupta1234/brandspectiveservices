@@ -2,6 +2,7 @@ import React from 'react';
 import { BrandLogo } from '../brand/BrandLogo';
 import { brandConfig } from '../../data/brandConfig';
 import { ArrowUp, MapPin, Mail, MessageCircle } from 'lucide-react';
+import { Reveal } from '../brand/MotionPrimitives';
 
 interface FooterProps {
   onOpenContact?: () => void;
@@ -21,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
 
         {/* Top Row: Brand & Manifesto */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/[0.08] text-left">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/[0.08] text-left">
 
           <div className="lg:col-span-5 space-y-4">
             <BrandLogo />
@@ -107,7 +108,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
 
           </div>
 
-        </div>
+        </Reveal>
 
         {/* Bottom Row: Legal & Back to Top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-400">

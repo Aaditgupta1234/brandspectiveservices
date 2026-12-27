@@ -108,13 +108,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -5, scale: 1.01 }}
-              whileTap={{ scale: 0.99 }}
+              whileHover={{ y: -6, scale: 1.015 }}
+              whileTap={{ scale: 0.985 }}
               onClick={() => onSelectService?.(service.title)}
-              className="group text-center rounded-2xl bg-cream-200/85 hover:bg-cream-50 border border-cream-400/70 hover:border-gold-500 p-6 flex flex-col items-center justify-between transition-all duration-200 shadow-cream-card focus-ring"
+              className="group text-center rounded-2xl bg-cream-200/85 hover:bg-cream-50 border border-cream-400/70 hover:border-gold-500 p-6 flex flex-col items-center justify-between transition-all duration-200 shadow-cream-card hover:shadow-lifted focus-ring"
             >
               <div className="flex flex-col items-center space-y-3">
-                <div className="w-12 h-12 rounded-xl bg-cream-50/90 border border-cream-400/60 flex items-center justify-center shadow-xs group-hover:scale-110 transition-transform duration-200">
+                <div className="w-12 h-12 rounded-xl bg-cream-50/90 border border-cream-400/60 flex items-center justify-center shadow-xs group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-200">
                   {renderServiceIcon(service.id)}
                 </div>
 

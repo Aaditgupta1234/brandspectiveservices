@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { brandConfig } from '../../data/brandConfig';
 import { ArrowUpRight, TrendingUp, ArrowDownRight } from 'lucide-react';
-import { Reveal } from '../brand/MotionPrimitives';
+import { Reveal, CountUpMetric } from '../brand/MotionPrimitives';
 
 interface SelectedWorkSectionProps {
   onOpenContact?: () => void;
@@ -48,11 +48,11 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ onOpen
         <Reveal className="mt-10 rounded-[24px] bg-[#060608] border border-gold-400/25 p-6 sm:p-8 lg:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
-            <div className="lg:col-span-7 relative rounded-2xl overflow-hidden border border-white/10 shadow-card">
+            <div className="lg:col-span-7 relative rounded-2xl overflow-hidden border border-white/10 shadow-card group">
               <img
                 src={`${baseUrl}performance-dashboard.jpg`}
                 alt="Performance Marketing Analytics Dashboard showing CTR 8.5%, Cost Per Conversion down 35%, and ROAS 4.2x"
-                className="w-full h-auto object-cover"
+                className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 loading="lazy"
               />
             </div>
@@ -68,26 +68,28 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ onOpen
                 We track every click, conversion cost, and return on ad spend so budgets flow straight into winning campaigns.
               </p>
 
-              {/* Floating-style KPI Badges mirroring Image 1 */}
+              {/* Floating-style KPI Badges with CountUp animations */}
               <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 pt-1">
-                <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#000000] border border-gold-400/30">
+                <motion.div whileHover={{ x: 4 }} className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#000000] border border-gold-400/30 hover:border-gold-300 transition-colors">
                   <span className="text-xs font-mono text-ink-300">Click-Through Rate</span>
                   <span className="inline-flex items-center gap-1.5 text-base font-bold text-gold-300">
                     <TrendingUp className="w-4 h-4 text-gold-400" />
-                    CTR 8.5%
+                    <CountUpMetric value={8.5} decimals={1} prefix="CTR " suffix="%" />
                   </span>
-                </div>
-                <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#000000] border border-gold-400/30">
+                </motion.div>
+                <motion.div whileHover={{ x: 4 }} className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#000000] border border-gold-400/30 hover:border-emerald-400/50 transition-colors">
                   <span className="text-xs font-mono text-ink-300">Cost Per Conversion</span>
                   <span className="inline-flex items-center gap-1.5 text-base font-bold text-emerald-400">
                     <ArrowDownRight className="w-4 h-4" />
-                    35% Lower CPA
+                    <CountUpMetric value={35} suffix="% Lower CPA" />
                   </span>
-                </div>
-                <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#000000] border border-gold-400/30">
+                </motion.div>
+                <motion.div whileHover={{ x: 4 }} className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#000000] border border-gold-400/30 hover:border-gold-300 transition-colors">
                   <span className="text-xs font-mono text-ink-300">Return on Ad Spend</span>
-                  <span className="text-base font-bold text-gold-200">ROAS 4.2x – 4.5x</span>
-                </div>
+                  <span className="text-base font-bold text-gold-200">
+                    <CountUpMetric value={4.5} decimals={1} prefix="ROAS " suffix="x" />
+                  </span>
+                </motion.div>
               </div>
             </div>
 

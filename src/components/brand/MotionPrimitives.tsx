@@ -12,7 +12,7 @@ export const ScrollProgressBar: React.FC = () => {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-left bg-gradient-to-r from-[#B68B56] via-[#FAF0DF] to-[#D9B482] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2.5px] z-50 origin-left bg-gradient-to-r from-[#A97B3F] via-[#FAF0DF] to-[#D6AE72] pointer-events-none"
     />
   );
 };
@@ -28,13 +28,13 @@ export const Reveal: React.FC<RevealProps> = ({
   children,
   className = '',
   delay = 0,
-  y = 22,
+  y = 24,
 }) => {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
@@ -59,13 +59,13 @@ export const CountUpMetric: React.FC<CountUpMetricProps> = ({
   className = '',
 }) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.4 });
+  const isInView = useInView(ref, { once: true, amount: 0.35 });
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
     if (!isInView) return;
     const controls = animate(0, value, {
-      duration: 1.4,
+      duration: 1.5,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (latest) => setDisplay(latest),
     });
@@ -84,8 +84,14 @@ export const CountUpMetric: React.FC<CountUpMetricProps> = ({
 export const BrandDivider: React.FC<{ label?: string }> = ({ label = 'BRANDSPECTIVE SERVICES' }) => {
   const baseUrl = import.meta.env.BASE_URL;
   return (
-    <div className="flex items-center justify-center gap-4 py-2 opacity-80">
-      <div className="h-px flex-1 max-w-[140px] bg-gradient-to-r from-transparent to-gold-400/60" />
+    <div className="flex items-center justify-center gap-4 py-2 opacity-85">
+      <motion.div
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="h-px flex-1 max-w-[140px] origin-right bg-gradient-to-r from-transparent to-gold-400/60"
+      />
       <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.26em] text-gold-300">
         <img
           src={`${baseUrl}logo-emblem-new.png`}
@@ -95,7 +101,13 @@ export const BrandDivider: React.FC<{ label?: string }> = ({ label = 'BRANDSPECT
         />
         <span>{label}</span>
       </div>
-      <div className="h-px flex-1 max-w-[140px] bg-gradient-to-l from-transparent to-gold-400/60" />
+      <motion.div
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="h-px flex-1 max-w-[140px] origin-left bg-gradient-to-l from-transparent to-gold-400/60"
+      />
     </div>
   );
 };

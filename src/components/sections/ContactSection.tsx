@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { brandConfig } from '../../data/brandConfig';
 import { ArrowRight, CheckCircle2, MessageCircle, Mail, MapPin, Clock, Send } from 'lucide-react';
+import { Reveal } from '../brand/MotionPrimitives';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -38,7 +40,7 @@ export const ContactSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
           {/* Left Column: Context & Contact Metadata (Spans 5 cols) */}
-          <div className="lg:col-span-5 text-left space-y-8">
+          <Reveal className="lg:col-span-5 text-left space-y-8">
             <div className="space-y-3">
               <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">
                 Let&apos;s Grow Together
@@ -58,7 +60,8 @@ export const ContactSection: React.FC = () => {
             <div className="space-y-4 pt-2">
 
               {/* WhatsApp Quick Link */}
-              <a
+              <motion.a
+                whileHover={{ x: 4 }}
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -78,10 +81,11 @@ export const ContactSection: React.FC = () => {
                   </div>
                 </div>
                 <ArrowRight className="w-4 h-4 text-emerald-400 transition-transform group-hover:translate-x-1" />
-              </a>
+              </motion.a>
 
               {/* Email Direct */}
-              <a
+              <motion.a
+                whileHover={{ x: 4 }}
                 href={`mailto:${brandConfig.contact.email}`}
                 className="group p-5 rounded-xl bg-[#060608] border border-white/10 hover:border-gold-400/45 hover:bg-gold-950/20 transition-all duration-200 flex items-center justify-between shadow-subtle"
               >
@@ -99,7 +103,7 @@ export const ContactSection: React.FC = () => {
                   </div>
                 </div>
                 <ArrowRight className="w-4 h-4 text-gold-400 transition-transform group-hover:translate-x-1" />
-              </a>
+              </motion.a>
 
             </div>
 
@@ -119,10 +123,10 @@ export const ContactSection: React.FC = () => {
               </div>
             </div>
 
-          </div>
+          </Reveal>
 
           {/* Right Column: Structured Inquiry Form (Spans 7 cols) */}
-          <div className="lg:col-span-7">
+          <Reveal delay={0.12} className="lg:col-span-7">
             <div className="p-8 sm:p-10 rounded-2xl bg-[#060608] border border-gold-400/20 shadow-card text-left">
 
               {submitted ? (
@@ -257,14 +261,16 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   {/* Submit Button */}
-                  <button
+                  <motion.button
                     type="submit"
+                    whileHover={{ scale: 1.015 }}
+                    whileTap={{ scale: 0.98 }}
                     disabled={isSubmitting}
-                    className="w-full group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-gold-metallic text-obsidian-950 font-semibold text-base active:scale-[0.99] transition-all duration-200 shadow-gold-glow focus-ring disabled:opacity-50"
+                    className="btn-sheen w-full group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-gold-metallic text-obsidian-950 font-semibold text-base transition-all duration-200 shadow-gold-glow focus-ring disabled:opacity-50"
                   >
                     <span>{isSubmitting ? 'Submitting Details...' : 'Submit Growth Inquiry'}</span>
                     <Send className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </button>
+                  </motion.button>
 
                   <div className="flex items-center justify-center gap-2 text-[11px] font-mono text-ink-400 text-center">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -275,7 +281,7 @@ export const ContactSection: React.FC = () => {
               )}
 
             </div>
-          </div>
+          </Reveal>
 
         </div>
 
