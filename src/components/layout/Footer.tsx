@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrandLogo } from '../brand/BrandLogo';
 import { brandConfig } from '../../data/brandConfig';
-import { ArrowUp, MapPin, Mail, MessageCircle } from 'lucide-react';
+import { ArrowUp, MapPin, Mail, MessageCircle, Instagram, Linkedin } from 'lucide-react';
 import { Reveal } from '../brand/MotionPrimitives';
 
 interface FooterProps {
@@ -33,6 +33,40 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
               <MapPin className="w-3.5 h-3.5 text-gold-400" />
               <span>Dehradun, Uttarakhand 248001, India</span>
             </div>
+
+            {/* Social Badges */}
+            <div className="flex items-center gap-2.5 pt-2">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="w-9 h-9 rounded-full bg-[#070708] border border-white/10 hover:border-gold-400/50 flex items-center justify-center text-ink-200 hover:text-gold-300 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+              </a>
+              <a
+                href={`mailto:${brandConfig.contact.email}`}
+                aria-label="Email Brandspective"
+                className="w-9 h-9 rounded-full bg-[#070708] border border-white/10 hover:border-gold-400/50 flex items-center justify-center text-ink-200 hover:text-gold-300 transition-colors"
+              >
+                <Mail className="w-4 h-4" />
+              </a>
+              <a
+                href="#contact"
+                aria-label="Instagram"
+                className="w-9 h-9 rounded-full bg-[#070708] border border-white/10 hover:border-gold-400/50 flex items-center justify-center text-ink-200 hover:text-gold-300 transition-colors"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href="#contact"
+                aria-label="LinkedIn"
+                className="w-9 h-9 rounded-full bg-[#070708] border border-white/10 hover:border-gold-400/50 flex items-center justify-center text-ink-200 hover:text-gold-300 transition-colors"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
@@ -40,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
             {/* Practices */}
             <div className="space-y-3">
               <div className="text-[11px] font-mono uppercase tracking-widest text-gold-400 font-semibold">
-                Practices
+                Core Services
               </div>
               <ul className="space-y-2 text-xs text-ink-300">
                 <li><a href="#services" className="hover:text-gold-200 transition-colors">Performance Marketing</a></li>
@@ -59,11 +93,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
               </div>
               <ul className="space-y-2 text-xs text-ink-300">
                 <li><a href="#hero" className="hover:text-gold-200 transition-colors">Home</a></li>
-                <li><a href="#services" className="hover:text-gold-200 transition-colors">Services</a></li>
-                <li><a href="#work" className="hover:text-gold-200 transition-colors">Selected Work</a></li>
-                <li><a href="#approach" className="hover:text-gold-200 transition-colors">Our Approach</a></li>
-                <li><a href="#why-us" className="hover:text-gold-200 transition-colors">Why Brandspective</a></li>
-                <li><a href="#about" className="hover:text-gold-200 transition-colors">About Agency</a></li>
+                <li><a href="#services" className="hover:text-gold-200 transition-colors">Our Services</a></li>
+                <li><a href="#work" className="hover:text-gold-200 transition-colors">Analytics &amp; Work</a></li>
+                <li><a href="#estimator" className="hover:text-gold-200 transition-colors">ROI Estimator</a></li>
+                <li><a href="#testimonials" className="hover:text-gold-200 transition-colors">Testimonials</a></li>
+                <li><a href="#about" className="hover:text-gold-200 transition-colors">About Us</a></li>
                 <li><a href="#faq" className="hover:text-gold-200 transition-colors">FAQ</a></li>
               </ul>
             </div>
@@ -98,9 +132,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                   <button
                     type="button"
                     onClick={onOpenContact}
-                    className="px-4 py-1.5 rounded-md bg-gold-metallic text-obsidian-950 text-[11px] font-semibold transition-all shadow-gold-glow"
+                    className="btn-sheen px-4 py-1.5 rounded-full bg-gold-metallic text-obsidian-950 text-[11px] font-semibold transition-all shadow-gold-glow"
                   >
-                    Let&apos;s Talk
+                    Let&apos;s Grow Together
                   </button>
                 </li>
               </ul>

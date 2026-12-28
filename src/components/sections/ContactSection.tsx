@@ -15,20 +15,37 @@ export const ContactSection: React.FC = () => {
   });
 
   const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const buildInquiryText = () => {
+    return (
+      `New Growth Inquiry - Brandspective Services\n` +
+      `Name: ${formData.name}\n` +
+      `Email: ${formData.email}\n` +
+      `Brand: ${formData.brand}\n` +
+      `Service: ${formData.service}\n` +
+      `Monthly Spend: ${formData.monthlySpend}\n` +
+      `Details: ${formData.message || 'Looking to discuss brand scaling.'}`
+    );
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-    }, 600);
+    setSubmitted(true);
+    const waText = encodeURIComponent(buildInquiryText());
+    window.open(
+      `https://wa.me/${brandConfig.contact.whatsappNumber}?text=${waText}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   const whatsappUrl = `https://wa.me/${brandConfig.contact.whatsappNumber}?text=${encodeURIComponent(
     brandConfig.contact.whatsappMessage
   )}`;
+
+  const mailtoInquiryUrl = `mailto:${brandConfig.contact.email}?subject=${encodeURIComponent(
+    `Growth Inquiry — ${formData.brand || 'Brandspective'}`
+  )}&body=${encodeURIComponent(buildInquiryText())}`;
 
   return (
     <section
@@ -39,7 +56,7 @@ export const ContactSection: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-          {/* Left Column: Context & Contact Metadata (Spans 5 cols) */}
+          {/* Left Column: Context & Contact Metadata */}
           <Reveal className="lg:col-span-5 text-left space-y-8">
             <div className="space-y-3">
               <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400">
@@ -56,10 +73,7 @@ export const ContactSection: React.FC = () => {
               </p>
             </div>
 
-            {/* Direct Channel Cards */}
             <div className="space-y-4 pt-2">
-
-              {/* WhatsApp Quick Link */}
               <motion.a
                 whileHover={{ x: 4 }}
                 href={whatsappUrl}
@@ -83,7 +97,6 @@ export const ContactSection: React.FC = () => {
                 <ArrowRight className="w-4 h-4 text-emerald-400 transition-transform group-hover:translate-x-1" />
               </motion.a>
 
-              {/* Email Direct */}
               <motion.a
                 whileHover={{ x: 4 }}
                 href={`mailto:${brandConfig.contact.email}`}
@@ -104,10 +117,8 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <ArrowRight className="w-4 h-4 text-gold-400 transition-transform group-hover:translate-x-1" />
               </motion.a>
-
             </div>
 
-            {/* Studio Coordinates */}
             <div className="p-6 rounded-xl bg-[#060608] border border-white/10 shadow-subtle space-y-3 text-xs text-ink-300">
               <div className="flex items-center gap-2 text-white font-semibold">
                 <MapPin className="w-4 h-4 text-gold-400" />
@@ -122,31 +133,37 @@ export const ContactSection: React.FC = () => {
                 <span>Business hours: Mon – Sat, 9:30 AM – 6:30 PM IST</span>
               </div>
             </div>
-
           </Reveal>
 
-          {/* Right Column: Structured Inquiry Form (Spans 7 cols) */}
+          {/* Right Column: Structured Inquiry Form */}
           <Reveal delay={0.12} className="lg:col-span-7">
             <div className="p-8 sm:p-10 rounded-2xl bg-[#060608] border border-gold-400/20 shadow-card text-left">
 
               {submitted ? (
-                <div className="py-12 text-center space-y-4">
+                <div className="py-10 text-center space-y-5">
                   <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <h3 className="text-2xl font-semibold text-white">
-                    Inquiry Received
+                    Inquiry Ready to Send
                   </h3>
                   <p className="text-sm text-ink-300 max-w-md mx-auto leading-relaxed">
-                    Thank you, {formData.name || 'there'}. A senior growth strategist from our Dehradun team will review your brand details and reach out within 24 hours.
+                    Thank you, {formData.name || 'there'}. We opened WhatsApp with your structured brief for <strong className="text-white">{formData.brand}</strong>. Prefer email? Use the direct mail button below.
                   </p>
-                  <div className="pt-4">
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <a
+                      href={mailtoInquiryUrl}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold-metallic text-obsidian-950 font-semibold text-xs shadow-gold-glow"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Send via Email Instead</span>
+                    </a>
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="text-xs font-mono uppercase tracking-wider text-gold-300 hover:text-gold-200 underline"
+                      className="px-5 py-2.5 rounded-full bg-[#000000] border border-white/15 text-xs font-mono uppercase tracking-wider text-gold-300 hover:border-gold-400/50"
                     >
-                      Submit another inquiry
+                      Edit Details
                     </button>
                   </div>
                 </div>
@@ -158,11 +175,10 @@ export const ContactSection: React.FC = () => {
                       Project &amp; Brand Inquiry
                     </h3>
                     <p className="text-xs text-ink-300 pt-1">
-                      Share details regarding your brand and current growth bottlenecks.
+                      Share details regarding your brand — connects directly with our senior team via WhatsApp.
                     </p>
                   </div>
 
-                  {/* 2-Column Inputs: Name & Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-ink-200 mb-2">
@@ -193,7 +209,6 @@ export const ContactSection: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* 2-Column Inputs: Brand & Primary Practice */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-ink-200 mb-2">
@@ -228,7 +243,6 @@ export const ContactSection: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Monthly Ad Budget Range */}
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-ink-200 mb-2">
                       Approximate Monthly Ad Budget
@@ -246,7 +260,6 @@ export const ContactSection: React.FC = () => {
                     </select>
                   </div>
 
-                  {/* Message / Growth Challenge */}
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-ink-200 mb-2">
                       Current Growth Challenge / Goals
@@ -260,21 +273,24 @@ export const ContactSection: React.FC = () => {
                     />
                   </div>
 
-                  {/* Submit Button */}
                   <motion.button
                     type="submit"
                     whileHover={{ scale: 1.015 }}
                     whileTap={{ scale: 0.98 }}
-                    disabled={isSubmitting}
-                    className="btn-sheen w-full group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-gold-metallic text-obsidian-950 font-semibold text-base transition-all duration-200 shadow-gold-glow focus-ring disabled:opacity-50"
+                    className="btn-sheen w-full group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-gold-metallic text-obsidian-950 font-semibold text-base transition-all duration-200 shadow-gold-glow focus-ring"
                   >
-                    <span>{isSubmitting ? 'Submitting Details...' : 'Submit Growth Inquiry'}</span>
+                    <span>Send Inquiry via WhatsApp</span>
                     <Send className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </motion.button>
 
-                  <div className="flex items-center justify-center gap-2 text-[11px] font-mono text-ink-400 text-center">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    <span>Non-disclosure protected. We never share your sales data.</span>
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-ink-400 pt-1">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      NDA protected.
+                    </span>
+                    <a href={mailtoInquiryUrl} className="text-gold-300 hover:text-gold-200 underline">
+                      Or send via Email
+                    </a>
                   </div>
 
                 </form>
