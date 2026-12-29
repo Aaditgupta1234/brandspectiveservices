@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   TrendingUp,
   ShoppingCart,
@@ -7,13 +7,67 @@ import {
   Users,
   Star,
   ArrowUpRight,
+  X,
+  CheckCircle2,
+  ArrowRight,
 } from 'lucide-react';
-import { brandConfig } from '../../data/brandConfig';
+import { brandConfig, ServiceItem } from '../../data/brandConfig';
 import { Reveal } from '../brand/MotionPrimitives';
 
 interface ServicesSectionProps {
   onSelectService?: (serviceTitle?: string) => void;
 }
+
+const serviceMilestones: Record<string, { d30: string; d60: string; d90: string; fit: string }> = {
+  'performance-marketing': {
+    d30: 'Audit wasted spend, fix conversion pixels & restructure Meta/Google campaigns.',
+    d60: 'Scale winning ad sets and tighten blended CPA across search & social.',
+    d90: 'Predictable multi-channel ROAS scaling tied to contribution margin.',
+    fit: 'D2C & growth-stage brands spending ₹1L+/mo seeking profitable scale.',
+  },
+  'quick-commerce-marketing': {
+    d30: 'Platform onboarding, SKU catalogue SEO & dark-store stock alignment.',
+    d60: 'Launch sponsored search & category banners on Blinkit, Zepto & Instamart.',
+    d90: 'Defend top-of-search share and optimize festive/promo velocity.',
+    fit: 'Consumer, FMCG, nutrition & personal care brands targeting 10-min retail.',
+  },
+  'meta-ads-management': {
+    d30: 'Audience reset, Reels hook testing & clean CAPI event tracking.',
+    d60: 'Scale winning video/static winners via Advantage+ & retargeting flows.',
+    d90: 'Consistent creative refresh cadence eliminating ad fatigue.',
+    fit: 'Visual consumer brands looking for scalable Instagram & Facebook sales or leads.',
+  },
+  'google-ads-management': {
+    d30: 'Harvest high-intent keywords, add strict negative lists & fix Merchant feed.',
+    d60: 'Optimize Shopping, Search & Display bids toward profitable conversion volume.',
+    d90: 'Capture category demand at lower Cost Per Acquisition.',
+    fit: 'Brands & service businesses capturing active high-intent search buyers.',
+  },
+  'social-media-management': {
+    d30: 'Visual brand refresh, content pillars & monthly editorial calendar.',
+    d60: 'Consistent Reels & storytelling rhythm driving organic saves and shares.',
+    d90: 'Compounding brand authority that lowers paid acquisition costs.',
+    fit: 'Businesses building a distinctive, trusted social identity.',
+  },
+  'lead-generation': {
+    d30: 'High-converting landing page / form architecture & lead scoring setup.',
+    d60: 'Refine targeting to filter out low-intent inquiries and lower CPL.',
+    d90: 'Steady pipeline of qualified sales conversations ready to close.',
+    fit: 'B2B, clinics, education, real estate & high-ticket service brands.',
+  },
+  'influencer-marketing': {
+    d30: 'Shortlist vetted niche & regional creators aligned to your brand tone.',
+    d60: 'Execute creator briefs, UTM/code tracking & authentic product storytelling.',
+    d90: 'Whitelist top-performing creator UGC into paid Meta ads for scale.',
+    fit: 'Consumer brands seeking authentic social proof and high-converting UGC.',
+  },
+  'whatsapp-marketing': {
+    d30: 'Segment customer lists, build opt-in triggers & set up broadcast templates.',
+    d60: 'Launch cart-recovery, festive offers & automated follow-up sequences.',
+    d90: 'Higher repeat purchase rate and direct conversational retention.',
+    fit: 'D2C and repeat-purchase businesses looking to maximize LTV.',
+  },
+};
 
 const renderServiceIcon = (id: string) => {
   switch (id) {
@@ -68,12 +122,23 @@ const renderServiceIcon = (id: string) => {
 };
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectService }) => {
+  const [activeService, setActiveService] = useState<ServiceItem | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveService(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const milestone = activeService ? serviceMilestones[activeService.id] : null;
+
   return (
     <section
       id="services"
       className="py-16 sm:py-20 bg-cream-100 text-espresso-950 border-y border-cream-400/50 relative overflow-hidden"
     >
-      {/* Subtle decorative warm curved lines matching mockups */}
       <div
         className="absolute inset-0 pointer-events-none opacity-40"
         style={{
@@ -84,7 +149,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Centered Section Header with flanking gold hairlines (matching mockup) */}
         <Reveal className="text-center max-w-3xl mx-auto space-y-2 pb-10">
           <div className="flex items-center justify-center gap-4 sm:gap-6">
             <div className="h-px flex-1 max-w-[140px] bg-gradient-to-r from-transparent to-gold-500/70" />
@@ -94,11 +158,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             <div className="h-px flex-1 max-w-[140px] bg-gradient-to-l from-transparent to-gold-500/70" />
           </div>
           <p className="text-sm sm:text-base text-espresso-700">
-            End-to-end digital solutions for Performance Marketing, Quick Commerce, and Brand Growth.
+            Click any service below to explore deliverables and our 90-day execution roadmap.
           </p>
         </Reveal>
 
-        {/* 8 Core Services Horizontal Grid (4x2 on desktop, matching mockup cream cards) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {brandConfig.services.map((service, idx) => (
             <motion.button
@@ -110,7 +173,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               transition={{ duration: 0.4, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -6, scale: 1.015 }}
               whileTap={{ scale: 0.985 }}
-              onClick={() => onSelectService?.(service.title)}
+              onClick={() => setActiveService(service)}
               className="group text-center rounded-2xl bg-cream-200/85 hover:bg-cream-50 border border-cream-400/70 hover:border-gold-500 p-6 flex flex-col items-center justify-between transition-all duration-200 shadow-cream-card hover:shadow-lifted focus-ring"
             >
               <div className="flex flex-col items-center space-y-3">
@@ -128,7 +191,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               </div>
 
               <div className="pt-4 mt-4 w-full border-t border-cream-400/50 flex items-center justify-center gap-1 text-[11px] font-semibold text-gold-700 group-hover:text-espresso-950 transition-colors">
-                <span>{service.tagline}</span>
+                <span>View Deliverables</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </motion.button>
@@ -136,6 +199,103 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         </div>
 
       </div>
+
+      {/* Interactive Service Deep-Dive Modal */}
+      <AnimatePresence>
+        {activeService && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+            role="dialog"
+            aria-modal="true"
+          >
+            <div className="absolute inset-0" onClick={() => setActiveService(null)} />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              className="relative z-10 w-full max-w-xl rounded-2xl bg-[#070708] border border-gold-400/35 p-6 sm:p-8 text-left text-white space-y-5 shadow-lifted max-h-[90vh] overflow-y-auto"
+            >
+              <button
+                type="button"
+                onClick={() => setActiveService(null)}
+                className="absolute top-5 right-5 p-2 rounded-lg text-ink-400 hover:text-gold-200 hover:bg-white/5"
+                aria-label="Close service details"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="space-y-1 pr-8">
+                <div className="text-[10px] font-mono uppercase tracking-widest text-gold-400">
+                  {activeService.category} · {activeService.tagline}
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-semibold text-white">
+                  {activeService.title}
+                </h3>
+                <p className="text-sm text-ink-300 pt-1 leading-relaxed">
+                  {activeService.description}
+                </p>
+              </div>
+
+              {/* Deliverables */}
+              <div className="p-4 rounded-xl bg-[#000000] border border-white/10 space-y-2.5">
+                <div className="text-[10px] font-mono uppercase tracking-widest text-gold-300">
+                  CORE DELIVERABLES
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {activeService.deliverables.map((item) => (
+                    <div key={item} className="flex items-center gap-2 text-xs text-ink-100">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-gold-400 shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 30 / 60 / 90-Day Milestones */}
+              {milestone && (
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-gold-300">
+                    30 / 60 / 90-DAY ROADMAP
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="p-3.5 rounded-xl bg-[#0C0C0E] border border-white/10">
+                      <div className="text-[10px] font-mono text-gold-400 font-semibold">DAYS 1–30</div>
+                      <p className="text-xs text-ink-200 mt-1 leading-relaxed">{milestone.d30}</p>
+                    </div>
+                    <div className="p-3.5 rounded-xl bg-[#0C0C0E] border border-white/10">
+                      <div className="text-[10px] font-mono text-gold-400 font-semibold">DAYS 31–60</div>
+                      <p className="text-xs text-ink-200 mt-1 leading-relaxed">{milestone.d60}</p>
+                    </div>
+                    <div className="p-3.5 rounded-xl bg-[#0C0C0E] border border-white/10">
+                      <div className="text-[10px] font-mono text-gold-400 font-semibold">DAYS 61–90</div>
+                      <p className="text-xs text-ink-200 mt-1 leading-relaxed">{milestone.d90}</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-ink-300 pt-1">
+                    <strong className="text-gold-200">Best fit:</strong> {milestone.fit}
+                  </p>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  const title = activeService.title;
+                  setActiveService(null);
+                  onSelectService?.(title);
+                }}
+                className="btn-sheen w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-gold-metallic text-obsidian-950 font-semibold text-sm shadow-gold-glow"
+              >
+                <span>Start with {activeService.title}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

@@ -1,12 +1,35 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { brandConfig } from '../../data/brandConfig';
-import { Sliders, Sparkles, Crosshair, Filter, MessageSquare, Rocket, ArrowRight } from 'lucide-react';
+import { Sliders, Sparkles, Crosshair, Filter, MessageSquare, Rocket, ArrowRight, Check, X } from 'lucide-react';
 import { Reveal } from '../brand/MotionPrimitives';
 
 interface WhyUsSectionProps {
   onOpenContact?: () => void;
 }
+
+const comparisonRows = [
+  {
+    feature: 'Account Ownership',
+    brandspective: 'Direct access to senior strategists inside your accounts',
+    typical: 'Junior coordinators relaying messages in 48h+',
+  },
+  {
+    feature: 'Optimization Target',
+    brandspective: 'Contribution margin, quality leads & blended ROAS',
+    typical: 'Vanity impressions, broad clicks & inflated screenshots',
+  },
+  {
+    feature: 'Quick Commerce Sync',
+    brandspective: 'Blinkit, Zepto & Instamart ads synced to dark-store stock',
+    typical: 'Continuous ad spend on out-of-stock SKUs',
+  },
+  {
+    feature: 'Reporting & Transparency',
+    brandspective: 'Open weekly numbers & instant WhatsApp/Slack updates',
+    typical: 'Delayed monthly PDF reports hiding wasted spend',
+  },
+];
 
 export const WhyUsSection: React.FC<WhyUsSectionProps> = ({ onOpenContact }) => {
   const iconList = [Sliders, Sparkles, Crosshair, Filter, MessageSquare, Rocket];
@@ -55,6 +78,30 @@ export const WhyUsSection: React.FC<WhyUsSectionProps> = ({ onOpenContact }) => 
                 </motion.div>
               );
             })}
+          </div>
+        </Reveal>
+
+        {/* Brandspective vs. Typical Agencies Comparison Matrix */}
+        <Reveal delay={0.08} className="mt-12 rounded-2xl bg-[#060608] border border-gold-400/25 overflow-hidden text-left shadow-card">
+          <div className="grid grid-cols-1 md:grid-cols-12 bg-[#0A0A0C] border-b border-white/10 px-6 py-4 text-xs font-mono uppercase tracking-wider">
+            <div className="md:col-span-4 text-ink-400">Comparison Standard</div>
+            <div className="md:col-span-4 text-gold-300 font-semibold hidden md:block">Brandspective Services</div>
+            <div className="md:col-span-4 text-ink-500 hidden md:block">Typical Agencies</div>
+          </div>
+          <div className="divide-y divide-white/[0.07]">
+            {comparisonRows.map((row) => (
+              <div key={row.feature} className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 px-6 py-4 items-center text-xs sm:text-sm">
+                <div className="md:col-span-4 font-semibold text-white">{row.feature}</div>
+                <div className="md:col-span-4 flex items-start gap-2 text-ink-100">
+                  <Check className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
+                  <span>{row.brandspective}</span>
+                </div>
+                <div className="md:col-span-4 flex items-start gap-2 text-ink-400">
+                  <X className="w-4 h-4 text-red-400/70 shrink-0 mt-0.5" />
+                  <span>{row.typical}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </Reveal>
 
