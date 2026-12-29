@@ -306,7 +306,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
                 opacity: { duration: 0.5, delay: 0.65 },
                 y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.8 },
               }}
-              className="hidden sm:flex items-center gap-2.5 absolute bottom-12 left-0 z-20 rounded-xl bg-[#100D08]/85 backdrop-blur-md border border-gold-400/35 px-3.5 py-2.5 shadow-card text-left"
+              className="hidden sm:flex items-center gap-2.5 absolute bottom-10 sm:-left-4 lg:-left-10 z-20 rounded-xl bg-[#100D08]/85 backdrop-blur-md border border-gold-400/35 px-3.5 py-2.5 shadow-card text-left"
             >
               <div className="w-8 h-8 rounded-lg bg-gold-950 border border-gold-400/30 flex items-center justify-center text-gold-300">
                 <BarChart3 className="w-4 h-4" />
